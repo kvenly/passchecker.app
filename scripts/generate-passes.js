@@ -197,7 +197,7 @@ document.addEventListener('DOMContentLoaded', function () {
 const footer = `</main>
 <footer class="site-foot"><div class="fi">
 <div class="fl">Pass Checker//</div>
-<div class="links"><a href="/passes/">Live Status</a><a href="/accuracy/">Accuracy Report</a><a href="/privacy.html">Privacy Policy</a><a href="/press/">Press Kit</a><a href="https://mountainmediadigital.com">Mountain Media Digital</a></div>
+<div class="links"><a href="/passes/">Live Status</a><a href="/accuracy/">Accuracy Report</a><a href="/privacy.html">Privacy Policy</a><a href="/widget/">Free Widget</a><a href="/press/">Press Kit</a><a href="https://mountainmediadigital.com">Mountain Media Digital</a></div>
 <div class="legal">Live conditions for ${TOTAL} mountain passes across 30 US states and 2 Canadian provinces. Washington and British Columbia are free forever. For info only; always verify with your local DOT before travel.</div>
 <div>&copy; ${new Date().getFullYear()} Mountain Media Digital LLC &nbsp;&middot;&nbsp; Not affiliated with any government agency.</div>
 </div></footer>
@@ -309,7 +309,8 @@ ${hasCams ? `<h2>${shortName} webcams</h2>
 <p class="body-copy">Live DOT webcams at and around ${shortName} stream in the Pass Checker app, so you can see the road surface for yourself before you commit to the drive. Camera views refresh continuously from official ${inState} DOT feeds.</p>` : `<h2>Is there a ${shortName} webcam?</h2>
 <p class="body-copy">Pass Checker does not have a webcam for ${shortName} yet. The live status, summit temperature and restrictions above are the quickest way to check the road before you go.</p>`}
 <p class="body-copy">Pass Checker checks its own status against official DOT data every hour. See the <a href="/accuracy/">live accuracy report</a>.</p>
-<p class="body-copy">The Pass Checker app adds ${hasCams ? 'live DOT camera feeds, ' : ''}summit temperatures from roadside weather stations, chain law and restriction details, and every other pass in ${region.name}${region.code === 'WA' || region.code === 'BC' ? ' free of charge' : ''}.</p>
+${LIVE_REGIONS.includes(region.code) ? `<p class="body-copy">Run a website for people who drive ${shortName}? <a href="/widget/?pass=${region.code.toLowerCase()}/${slugify(pass.name)}">Add its live status to your site for free</a>.</p>
+` : ''}<p class="body-copy">The Pass Checker app adds ${hasCams ? 'live DOT camera feeds, ' : ''}summit temperatures from roadside weather stations, chain law and restriction details, and every other pass in ${region.name}${region.code === 'WA' || region.code === 'BC' ? ' free of charge' : ''}.</p>
 <h2>Other ${region.name} passes</h2>
 <div class="sibs">${sibLinks}</div>
 ${footer.replace('</body></html>', '')}
@@ -449,6 +450,10 @@ fs.writeFileSync(path.join(ROOT, 'passes', 'seasonal-closures', 'index.html'), s
 urls.push(`${SITE}/passes/seasonal-closures/`);
 urls.push(`${SITE}/accuracy/`);
 
+// Free embeddable widget: /embed/<state>/<slug>/ cards and the /widget/ page.
+const embeds = require('./embed-pages')({ DATA, ROOT, SITE, API, slugify, label, routeOf, LIVE_REGIONS, head, footer });
+urls.push(`${SITE}/widget/`);
+
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map(u => `  <url><loc>${u}</loc></url>`).join('\n') +
@@ -456,4 +461,53 @@ fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
 
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 
-console.log(`Generated ${count} pass pages, ${DATA.length} state hubs, 1 index, sitemap (${urls.length} URLs), robots.txt`);
+// Homepage coverage section: link every pill to its pass page and every
+// region title to its hub, and show live status on the dots. Keeps the
+// hand-picked order and names on the homepage; rewrites in place each run.
+(function linkHomeCoverage() {
+  const file = path.join(ROOT, 'index.html');
+  let html = fs.readFileSync(file, 'utf8');
+  const start = html.indexOf('<section id="passes">');
+  const end = html.indexOf('</section>', start);
+  if (start < 0 || end < 0) throw new Error('homepage #passes section not found');
+  let sec = html.slice(start, end);
+  const short = (code, n) => { const l = label(code, n); return l.replace(routeOf(l) || '', '').trim(); };
+  const groups = sec.split('<div class="region-group">');
+  const used = new Set();
+  const missing = [];
+  for (let g = 1; g < groups.length; g++) {
+    let grp = groups[g];
+    const t = grp.match(/<div class="region-title">([\s\S]*?)<span class="count">/);
+    const titleText = t[1].replace(/<[^>]+>/g, '').replace(/\(free\)/, '').replace(/&nbsp;/g, ' ').replace(/[^\w\s.'-]/gu, '').trim();
+    const region = DATA.find(r => r.name === titleText);
+    if (!region) throw new Error(`homepage region not in data: ${titleText}`);
+    used.add(region.code);
+    const hub = `/passes/${region.code.toLowerCase()}/`;
+    // Region title: wrap the name in a link to the hub (idempotent).
+    grp = grp.replace(/<div class="region-title">(?:<a class="region-link" href="[^"]*">)?<span>([\s\S]*?)<\/span>(?:<\/a>)?<span class="count">/,
+      (m, inner) => `<div class="region-title"><a class="region-link" href="${hub}"><span>${inner}</span></a><span class="count">`);
+    // Pills: div or a, rewritten to a live link.
+    grp = grp.replace(/<(?:div|a) class="pass-pill"[^>]*>[\s\S]*?<span class="pass-name">([^<]+)<\/span>(?:<span class="pst"><\/span>)?<\/(?:div|a)>/g, (m, nm) => {
+      const norm = v => v.toLowerCase().replace(/&amp;/g, '&').replace(/\b(pass|summit|the)\b/g, '').replace(/\broad\b/g, 'rd').replace(/[^a-z0-9]+/g, '');
+      const pass = region.passes.find(x => short(region.code, x.name) === nm.trim())
+        || region.passes.find(x => norm(short(region.code, x.name)) === norm(nm));
+      if (!pass) { missing.push(`${region.code}: ${nm}`); return m; }
+      return `<a class="pass-pill" href="${hub}${slugify(pass.name)}/" data-r="${region.code}" data-p="${pass.name.replace(/"/g, '&quot;')}"><span class="pass-dot"></span><span class="pass-name">${nm}</span><span class="pst"></span></a>`;
+    });
+    groups[g] = grp;
+  }
+  if (missing.length) throw new Error(`homepage passes not in data:\n${missing.join('\n')}`);
+  sec = groups.join('<div class="region-group">');
+  html = html.slice(0, start) + sec + html.slice(end);
+  // Live status script for the coverage dots, replaced on each run.
+  const live = LIVE_REGIONS.filter(c => used.has(c));
+  const block = `<!-- coverage-live:start -->\n${liveDotsScript(live)}\n<!-- coverage-live:end -->`;
+  if (html.includes('<!-- coverage-live:start -->')) {
+    html = html.replace(/<!-- coverage-live:start -->[\s\S]*?<!-- coverage-live:end -->/, block);
+  } else {
+    html = html.replace('</body>', `${block}\n</body>`);
+  }
+  fs.writeFileSync(file, html);
+})();
+
+console.log(`Generated ${count} pass pages, ${embeds.count} widget cards, ${DATA.length} state hubs, 1 index, sitemap (${urls.length} URLs), robots.txt`);

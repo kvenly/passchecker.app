@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Big Cottonwood Canyon live status | Pass Checker</title>
+<link rel="canonical" href="https://passchecker.app/passes/ut/big-cottonwood-canyon/">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0f0f10;--fg:#f1f3f7;--dim:#a1a6b0;--faint:#4b5563;--border:#1f2937;--green:#22c55e;--yellow:#eab308;--red:#ef4444;--mono:'Courier New',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+html.light{--bg:#ffffff;--fg:#111827;--dim:#4b5563;--faint:#9ca3af;--border:#e5e7eb;--green:#16a34a;--yellow:#a16207;--red:#dc2626}
+html,body{height:100%;background:transparent}
+a.card{display:flex;flex-direction:column;gap:8px;height:100%;min-height:150px;padding:14px 16px 12px;background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:12px;font-family:var(--sans);text-decoration:none;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.name b{color:var(--fg);font-weight:700}
+.live{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.live.on i{background:var(--green);animation:p 2s infinite}
+@keyframes p{50%{opacity:.35}}
+.status{font-size:34px;font-weight:900;letter-spacing:-.02em;line-height:1;color:var(--dim)}
+.status.open{color:var(--green)}.status.restricted{color:var(--yellow)}.status.closed{color:var(--red)}
+.status.loading{font-size:18px;font-weight:500}
+.note{font-size:13px;line-height:1.35;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
+.note:empty{display:none}
+.meta{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--dim);margin-top:auto}
+.meta b{color:var(--fg);font-weight:700}
+.foot{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);border-top:1px solid var(--border);padding-top:8px}
+.foot span:last-child{color:var(--green);font-weight:700;white-space:nowrap}
+a.card:hover .foot span:last-child{text-decoration:underline}
+@media (max-width:360px){a.card{gap:6px;padding:12px 13px 10px}.status{font-size:28px}.meta{gap:12px}.meta .s{display:none}}
+</style>
+<script>if (/[?&]theme=light/.test(location.search)) document.documentElement.className = 'light';</script>
+</head>
+<body>
+<a class="card" href="https://passchecker.app/passes/ut/big-cottonwood-canyon/?utm_source=embed&utm_medium=widget" target="_blank" rel="noopener">
+  <div class="top"><span class="name"><b>Big Cottonwood Canyon</b> &middot; UT 190</span><span class="live" id="live"><i></i><span id="live-t">Live</span></span></div>
+  <div class="status loading" id="st">Checking&hellip;</div>
+  <div class="note" id="note"></div>
+  <div class="meta"><span>Temp <b id="t">&ndash;</b></span><span class="s">Summit <b id="e">&ndash;</b></span><span id="u"></span></div>
+  <div class="foot"><span>Data: UDOT</span><span>Pass Checker &#8599;</span></div>
+</a>
+<script>
+(function () {
+  var NAME = "Big Cottonwood Canyon UT 190";
+  var $ = function (id) { return document.getElementById(id); };
+  var WORD = { open: 'OPEN', restricted: 'OPEN', closed: 'CLOSED' };
+  function show(p) {
+    var s = WORD[p.status] ? p.status : null;
+    $('st').textContent = s ? WORD[s] : 'Check DOT';
+    $('st').className = 'status ' + (s || 'loading');
+    var ev = (p.events || []).filter(function (e) { return e.type !== 'status' && e.description; });
+    $('note').textContent = s && s !== 'open' && ev.length ? ev[0].description.replace(/\*+/g, '').trim().replace(/^[^:]{0,40}:\s*/, '') : '';
+    if (p.temp_f != null) $('t').textContent = Math.round(p.temp_f) + '\u00B0F';
+    if (p.elevation_ft != null) $('e').textContent = Number(p.elevation_ft).toLocaleString() + ' ft';
+    if (p.updated) {
+      var m = Math.max(0, Math.round((Date.now() - new Date(p.updated)) / 60000));
+      $('u').textContent = 'Updated ' + (m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 2880 ? Math.round(m / 60) + ' hr ago' : Math.round(m / 1440) + ' days ago');
+      $('live').className = m < 180 ? 'live on' : 'live';
+    }
+  }
+  function fail() {
+    if ($('st').className.indexOf('loading') === -1) return; // keep the last good status
+    $('st').textContent = 'Tap for status';
+  }
+  async function load() {
+    try {
+      for (var i = 0; i < 10; i++) {
+        var d = await (await fetch('https://pass-checker-api.onrender.com/passes/UT')).json();
+        if (d.data) {
+          var p = d.data.find(function (x) { return x.name === NAME; });
+          return p ? show(p) : fail();
+        }
+        await new Promise(function (r) { setTimeout(r, 6000); });
+      }
+      fail();
+    } catch (e) { fail(); }
+  }
+  load();
+  setInterval(load, 5 * 60 * 1000);
+})();
+</script>
+</body>
+</html>

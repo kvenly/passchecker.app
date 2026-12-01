@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Mountain Pass Status Widget for Your Website</title>
+<meta name="description" content="Add a live mountain pass status card to your website for free. Open or closed, chain and traction notes, summit temperature for 125 passes, updated automatically. No ads, no cookies, no sign-up.">
+<link rel="canonical" href="https://passchecker.app/widget/">
+<meta property="og:title" content="Free Mountain Pass Status Widget for Your Website">
+<meta property="og:description" content="Add a live mountain pass status card to your website for free. Open or closed, chain and traction notes, summit temperature for 125 passes, updated automatically. No ads, no cookies, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://passchecker.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6764229547">
+<link rel="icon" href="/icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0a0a;--bg2:#111;--fg:#f1f3f7;--dim:#a1a6b0;--green:#22c55e;--red:#ef4444;--yellow:#eab308;--border:#1f2937;--mono:'Courier New',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.6}
+nav.top{position:fixed;top:0;left:0;right:0;background:rgba(10,10,10,0.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 24px;z-index:100}
+.nav-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:52px}
+.nav-logo{font-family:var(--mono);font-size:13px;font-weight:bold;color:var(--green);letter-spacing:0.04em}
+.nav-logo:hover{text-decoration:none}
+.nav-right{display:flex;align-items:center;gap:24px}
+.nav-right a{font-size:14px;color:var(--dim);transition:color 0.2s}
+.nav-right a:hover,.nav-right a.active{color:var(--fg);text-decoration:none}
+.nav-dl{background:#16a34a;color:#fff !important;padding:7px 16px;border-radius:8px;font-weight:600;font-size:13px !important}
+.nav-dl:hover{background:#15803d}
+@media (max-width:600px){.nav-right .hide-sm{display:none}.nav-right{gap:16px}}
+.page{max-width:640px;margin:0 auto;padding:84px 24px 40px}
+.page.wide{max-width:960px}
+.site-foot{background:var(--bg2);border-top:1px solid var(--border);padding:32px 24px;text-align:center;font-size:13px;color:#4b5563}
+.site-foot .fi{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:8px;align-items:center}
+.site-foot .fl{font-family:var(--mono);font-size:13px;color:var(--green);font-weight:bold;letter-spacing:0.04em;margin-bottom:4px}
+.site-foot a{color:#4b5563}
+.site-foot a:hover{color:var(--green);text-decoration:none}
+.site-foot .links{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.site-foot .legal{font-size:12px;max-width:640px;line-height:1.6}
+.hero{text-align:center;padding:48px 0 8px;position:relative}
+.hero::before{content:'';position:absolute;left:-24px;right:-24px;top:-84px;bottom:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(34,197,94,0.08) 0%,transparent 70%);pointer-events:none}
+.hero > *{position:relative}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--green);margin-bottom:16px}
+.hero h1{font-size:clamp(2rem,5.5vw,3.5rem);font-weight:800;letter-spacing:-0.03em;line-height:1.1;margin-bottom:18px}
+.hero h1 span{color:var(--green)}
+.hero p{font-size:1.0625rem;color:var(--dim);max-width:560px;margin:0 auto;line-height:1.75}
+.stats{max-width:720px;margin:40px auto 0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:26px 0}
+.stat{text-align:center;padding:0 12px;border-right:1px solid var(--border)}
+.stat:last-child{border-right:0}
+.stat-num{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;color:var(--green);letter-spacing:-0.02em;line-height:1.1}
+.stat-label{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:0.12em;text-transform:uppercase;margin-top:6px}
+.legend{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:26px 0 8px;font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.region-group{margin-top:40px}
+.region-title{font-family:var(--mono);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--green);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.region-title a{color:var(--green)}
+.region-title .count{color:#4b5563}
+.pass-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.pass-pill{background:#161616;border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px;color:var(--dim);font-family:var(--mono);font-size:13px;transition:border-color 0.2s,color 0.2s}
+.pass-pill:hover{border-color:#16a34a;color:var(--fg);text-decoration:none}
+.pass-dot{width:7px;height:7px;border-radius:50%;background:#4b5563;flex-shrink:0}
+.pass-dot.open{background:var(--green)}.pass-dot.restricted{background:var(--yellow)}.pass-dot.closed{background:var(--red)}
+.pass-pill .pname{flex:1;min-width:0}
+.pass-pill .pst{font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#4b5563}
+.pass-pill .pst.open{color:var(--green)}.pass-pill .pst.restricted{color:var(--yellow)}.pass-pill .pst.closed{color:var(--red)}
+.note-row{margin-top:40px;font-size:13px;color:var(--dim);text-align:center}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+.crumb{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin-bottom:28px}
+.crumb a{color:var(--dim)}
+h1{font-size:clamp(1.6rem,5vw,2.4rem);font-weight:800;letter-spacing:-0.02em;line-height:1.15;margin-bottom:8px}
+.sub{color:var(--dim);font-size:14px;margin-bottom:28px}
+.status-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:28px}
+.status-label{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.status-word{font-size:44px;font-weight:900;letter-spacing:-1px;line-height:1}
+.status-word.open{color:var(--green)}.status-word.closed{color:var(--red)}.status-word.restricted{color:var(--yellow)}.status-word.loading{color:var(--dim);font-size:22px;font-weight:400}
+.meta{display:flex;gap:32px;margin-top:18px}
+.meta div span{display:block}
+.meta .lbl{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--dim)}
+.meta .val{font-size:19px;font-weight:700}
+.events{margin-top:18px;border-top:1px solid var(--border);padding-top:14px;font-size:13px;color:var(--dim)}
+.updated{font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:14px;letter-spacing:1px}
+.cta{display:block;text-align:center;background:var(--green);color:#000;font-weight:800;font-size:15px;padding:15px;border-radius:12px;margin:28px 0}
+.cta:hover{opacity:.9;text-decoration:none}
+.body-copy{color:var(--dim);font-size:14px;margin-bottom:14px}
+.body-copy strong{color:var(--fg)}
+h2{font-size:16px;font-weight:700;margin:28px 0 12px}
+.sibs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.sib{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:8px 13px;font-size:13px;color:var(--fg)}
+.sib:hover{border-color:var(--green);text-decoration:none}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var ua = navigator.userAgent;
+  var hide = /android/i.test(ua) ? 'apps.apple.com' : /iphone|ipad|ipod/i.test(ua) ? 'play.google.com' : null;
+  if (!hide) return;
+  document.querySelectorAll('a.cta').forEach(function (a) { if (a.href.indexOf(hide) !== -1) a.style.display = 'none'; });
+});
+</script>
+</head>
+<body>
+<nav class="top"><div class="nav-inner">
+<a class="nav-logo" href="/">Pass Checker//</a>
+<div class="nav-right">
+<a href="/#features" class="hide-sm">Features</a>
+<a href="/passes/">Live Status</a>
+<a href="/accuracy/" class="hide-sm">Accuracy</a>
+<a href="/#passes" class="hide-sm">Coverage</a>
+<a href="https://apps.apple.com/us/app/pass-checker/id6764229547" class="nav-dl">Download</a>
+</div></div></nav>
+<main class="page">
+<style>
+.wg{display:grid;gap:18px;margin:28px 0}
+.wg label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.wg select,.wg textarea{width:100%;background:var(--bg2);color:var(--fg);border:1px solid var(--border);border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit}
+.wg textarea{font-family:var(--mono);font-size:12px;line-height:1.5;height:150px;resize:vertical}
+.wg .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wg .opts{display:flex;gap:10px}
+.wg .opts button,.copy{background:var(--bg2);color:var(--dim);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer}
+.wg .opts button.on{color:var(--fg);border-color:var(--green)}
+.preview{border:1px dashed var(--border);border-radius:14px;padding:18px;display:flex;justify-content:center}
+.preview.light{background:#f3f4f6}
+.preview iframe{width:100%;max-width:420px;height:170px;border:0;display:block}
+.copy{background:var(--green);color:#000;font-weight:800;border:0;margin-top:8px}
+@media (max-width:520px){.wg .row{grid-template-columns:1fr}.preview{padding:10px}}
+</style>
+<div class="crumb"><a href="/">Pass Checker</a> / Free widget</div>
+<h1>Put live pass status on your website</h1>
+<p class="sub">Free for ski areas, lodges, shops, news sites, trailheads and anyone whose visitors drive a mountain pass.</p>
+<p class="body-copy">Pick a pass and copy one line of code. The card shows whether the pass is <strong>open or closed</strong>, the summit temperature and the DOT's own note when chains or restrictions are in effect. Open with restrictions shows in yellow. It updates by itself every few minutes, straight from the agency's data.</p>
+
+<div class="wg">
+  <div class="row">
+    <div><label for="w-region">State or province</label><select id="w-region"></select></div>
+    <div><label for="w-pass">Pass</label><select id="w-pass"></select></div>
+  </div>
+  <div><label>Theme</label><div class="opts"><button type="button" data-theme="dark" class="on">Dark</button><button type="button" data-theme="light">Light</button></div></div>
+  <div><label>Preview</label><div class="preview" id="w-preview"><iframe id="w-frame" title="Pass status preview" src="/embed/ak/hatcher-pass/"></iframe></div></div>
+  <div><label for="w-code">Embed code</label><textarea id="w-code" readonly></textarea><button type="button" class="copy" id="w-copy">Copy code</button></div>
+</div>
+
+<h2>The fine print</h2>
+<p class="body-copy"><strong>Free, with no sign-up.</strong> No ads, no cookies and no tracking scripts inside the card. Please keep the small text link under it; that link is what keeps the widget free.</p>
+<p class="body-copy"><strong>Official data only.</strong> Widgets are offered for passes where Pass Checker reads the DOT's own feed directly: 125 passes in 17 states and provinces. Every status is checked against the DOT every hour, and the results are public on the <a href="/accuracy/">accuracy report</a>.</p>
+<p class="body-copy"><strong>For information only.</strong> Conditions change fast in the mountains. The card links to the full pass page, and drivers should always confirm with the DOT before they go.</p>
+<p class="body-copy">Want a pass that isn't listed, or a different size? Email <a href="mailto:support@passchecker.app">support@passchecker.app</a>.</p>
+
+<script>
+(function () {
+  var LIST = [{"r":"AK","rn":"Alaska","s":"hatcher-pass","n":"Hatcher Pass AK 1","short":"Hatcher Pass"},{"r":"AK","rn":"Alaska","s":"isabel-pass","n":"Isabel Pass Richardson Hwy","short":"Isabel Pass"},{"r":"AK","rn":"Alaska","s":"thompson-pass","n":"Thompson Pass Richardson Hwy","short":"Thompson Pass"},{"r":"AK","rn":"Alaska","s":"white-pass","n":"White Pass South Klondike Hwy","short":"White Pass"},{"r":"AB","rn":"Alberta","s":"bow-summit","n":"Bow Summit Hwy 93","short":"Bow Summit"},{"r":"AB","rn":"Alberta","s":"crowsnest-pass","n":"Crowsnest Pass Hwy 3","short":"Crowsnest Pass"},{"r":"AB","rn":"Alberta","s":"highwood-pass","n":"Highwood Pass Hwy 40","short":"Highwood Pass"},{"r":"AB","rn":"Alberta","s":"kicking-horse-pass","n":"Kicking Horse Pass Hwy 1","short":"Kicking Horse Pass"},{"r":"AB","rn":"Alberta","s":"sunwapta-pass","n":"Sunwapta Pass Hwy 93","short":"Sunwapta Pass"},{"r":"AB","rn":"Alberta","s":"vermilion-pass","n":"Vermilion Pass Hwy 93","short":"Vermilion Pass"},{"r":"AZ","rn":"Arizona","s":"arizona-divide","n":"Arizona Divide I-40","short":"Arizona Divide"},{"r":"AZ","rn":"Arizona","s":"mingus-mountain","n":"Mingus Mountain AZ 89A","short":"Mingus Mountain"},{"r":"AZ","rn":"Arizona","s":"oak-creek-canyon","n":"Oak Creek Canyon US 89A","short":"Oak Creek Canyon"},{"r":"AZ","rn":"Arizona","s":"salt-river-canyon","n":"Salt River Canyon US 60","short":"Salt River Canyon"},{"r":"AZ","rn":"Arizona","s":"sitgreaves-pass","n":"Sitgreaves Pass AZ 66","short":"Sitgreaves Pass"},{"r":"BC","rn":"British Columbia","s":"allison-pass","n":"Allison Pass Hwy 3","short":"Allison Pass"},{"r":"BC","rn":"British Columbia","s":"blueberry-paulson-summit","n":"Blueberry-Paulson Summit Hwy 3","short":"Blueberry-Paulson Summit"},{"r":"BC","rn":"British Columbia","s":"coquihalla-summit","n":"Coquihalla Summit Hwy 5","short":"Coquihalla Summit"},{"r":"BC","rn":"British Columbia","s":"duffey-lake-pass","n":"Duffey Lake Pass Hwy 99","short":"Duffey Lake Pass"},{"r":"BC","rn":"British Columbia","s":"eagle-pass","n":"Eagle Pass Hwy 1","short":"Eagle Pass"},{"r":"BC","rn":"British Columbia","s":"kootenay-pass","n":"Kootenay Pass Hwy 3","short":"Kootenay Pass"},{"r":"BC","rn":"British Columbia","s":"pine-pass","n":"Pine Pass Hwy 97","short":"Pine Pass"},{"r":"BC","rn":"British Columbia","s":"rogers-pass","n":"Rogers Pass Hwy 1","short":"Rogers Pass"},{"r":"BC","rn":"British Columbia","s":"yellowhead-pass","n":"Yellowhead Pass Hwy 16","short":"Yellowhead Pass"},{"r":"CA","rn":"California","s":"cajon-pass","n":"Cajon Pass I-15","short":"Cajon Pass"},{"r":"CA","rn":"California","s":"carson-pass","n":"Carson Pass CA 88","short":"Carson Pass"},{"r":"CA","rn":"California","s":"donner-pass","n":"Donner Pass I-80","short":"Donner Pass"},{"r":"CA","rn":"California","s":"ebbetts-pass","n":"Ebbetts Pass CA 4","short":"Ebbetts Pass"},{"r":"CA","rn":"California","s":"echo-summit","n":"Echo Summit US 50","short":"Echo Summit"},{"r":"CA","rn":"California","s":"luther-pass","n":"Luther Pass CA 89","short":"Luther Pass"},{"r":"CA","rn":"California","s":"monitor-pass","n":"Monitor Pass CA 89","short":"Monitor Pass"},{"r":"CA","rn":"California","s":"sonora-pass","n":"Sonora Pass CA 108","short":"Sonora Pass"},{"r":"CA","rn":"California","s":"tejon-pass","n":"Tejon Pass I-5","short":"Tejon Pass"},{"r":"CA","rn":"California","s":"tioga-pass","n":"Tioga Pass CA 120","short":"Tioga Pass"},{"r":"CO","rn":"Colorado","s":"berthoud-pass","n":"Berthoud Pass US 40","short":"Berthoud Pass"},{"r":"CO","rn":"Colorado","s":"cameron-pass","n":"Cameron Pass CO 14","short":"Cameron Pass"},{"r":"CO","rn":"Colorado","s":"coal-bank-pass","n":"Coal Bank Pass US 550","short":"Coal Bank Pass"},{"r":"CO","rn":"Colorado","s":"eisenhower-tunnel","n":"Eisenhower Tunnel I-70","short":"Eisenhower Tunnel"},{"r":"CO","rn":"Colorado","s":"fremont-pass","n":"Fremont Pass CO 91","short":"Fremont Pass"},{"r":"CO","rn":"Colorado","s":"hoosier-pass","n":"Hoosier Pass CO 9","short":"Hoosier Pass"},{"r":"CO","rn":"Colorado","s":"independence-pass","n":"Independence Pass CO 82","short":"Independence Pass"},{"r":"CO","rn":"Colorado","s":"la-veta-pass","n":"La Veta Pass US 160","short":"La Veta Pass"},{"r":"CO","rn":"Colorado","s":"lizard-head-pass","n":"Lizard Head Pass CO 145","short":"Lizard Head Pass"},{"r":"CO","rn":"Colorado","s":"loveland-pass","n":"Loveland Pass US 6","short":"Loveland Pass"},{"r":"CO","rn":"Colorado","s":"mcclure-pass","n":"McClure Pass CO 133","short":"McClure Pass"},{"r":"CO","rn":"Colorado","s":"molas-pass","n":"Molas Pass US 550","short":"Molas Pass"},{"r":"CO","rn":"Colorado","s":"monarch-pass","n":"Monarch Pass US 50","short":"Monarch Pass"},{"r":"CO","rn":"Colorado","s":"rabbit-ears-pass","n":"Rabbit Ears Pass US 40","short":"Rabbit Ears Pass"},{"r":"CO","rn":"Colorado","s":"red-mountain-pass","n":"Red Mountain Pass US 550","short":"Red Mountain Pass"},{"r":"CO","rn":"Colorado","s":"tennessee-pass","n":"Tennessee Pass US 24","short":"Tennessee Pass"},{"r":"CO","rn":"Colorado","s":"trail-ridge-road","n":"Trail Ridge Road US 34","short":"Trail Ridge Road"},{"r":"CO","rn":"Colorado","s":"vail-pass","n":"Vail Pass I-70","short":"Vail Pass"},{"r":"CO","rn":"Colorado","s":"wolf-creek-pass","n":"Wolf Creek Pass US 160","short":"Wolf Creek Pass"},{"r":"GA","rn":"Georgia","s":"hogpen-gap","n":"Hogpen Gap GA 348","short":"Hogpen Gap"},{"r":"GA","rn":"Georgia","s":"neels-gap","n":"Neels Gap US 19","short":"Neels Gap"},{"r":"GA","rn":"Georgia","s":"unicoi-gap","n":"Unicoi Gap GA 75","short":"Unicoi Gap"},{"r":"ID","rn":"Idaho","s":"banner-summit","n":"Banner Summit ID 21","short":"Banner Summit"},{"r":"ID","rn":"Idaho","s":"fourth-of-july-pass","n":"Fourth of July Pass I-90","short":"Fourth of July Pass"},{"r":"ID","rn":"Idaho","s":"galena-summit","n":"Galena Summit ID 75","short":"Galena Summit"},{"r":"ID","rn":"Idaho","s":"lolo-pass","n":"Lolo Pass US 12","short":"Lolo Pass"},{"r":"ID","rn":"Idaho","s":"lost-trail-pass","n":"Lost Trail Pass US 93","short":"Lost Trail Pass"},{"r":"ID","rn":"Idaho","s":"monida-pass","n":"Monida Pass I-15","short":"Monida Pass"},{"r":"ID","rn":"Idaho","s":"targhee-pass","n":"Targhee Pass US 20","short":"Targhee Pass"},{"r":"ID","rn":"Idaho","s":"white-bird-hill","n":"White Bird Hill US 95","short":"White Bird Hill"},{"r":"ME","rn":"Maine","s":"carrabassett-valley","n":"Carrabassett Valley ME 27","short":"Carrabassett Valley"},{"r":"ME","rn":"Maine","s":"evans-notch","n":"Evans Notch ME 113","short":"Evans Notch"},{"r":"ME","rn":"Maine","s":"grafton-notch","n":"Grafton Notch ME 26","short":"Grafton Notch"},{"r":"ME","rn":"Maine","s":"height-of-land","n":"Height of Land ME 17","short":"Height of Land"},{"r":"MT","rn":"Montana","s":"bozeman-pass","n":"Bozeman Pass I-90","short":"Bozeman Pass"},{"r":"MT","rn":"Montana","s":"homestake-pass","n":"Homestake Pass I-90","short":"Homestake Pass"},{"r":"MT","rn":"Montana","s":"lookout-pass","n":"Lookout Pass I-90","short":"Lookout Pass"},{"r":"MT","rn":"Montana","s":"macdonald-pass","n":"MacDonald Pass US 12","short":"MacDonald Pass"},{"r":"MT","rn":"Montana","s":"marias-pass","n":"Marias Pass US 2","short":"Marias Pass"},{"r":"MT","rn":"Montana","s":"rogers-pass","n":"Rogers Pass MT 200","short":"Rogers Pass"},{"r":"NV","rn":"Nevada","s":"kingsbury-grade","n":"Kingsbury Grade NV 207","short":"Kingsbury Grade"},{"r":"NV","rn":"Nevada","s":"mount-rose-summit","n":"Mount Rose Summit NV 431","short":"Mount Rose Summit"},{"r":"NV","rn":"Nevada","s":"spooner-summit","n":"Spooner Summit US 50","short":"Spooner Summit"},{"r":"NH","rn":"New Hampshire","s":"crawford-notch","n":"Crawford Notch US 302","short":"Crawford Notch"},{"r":"NH","rn":"New Hampshire","s":"dixville-notch","n":"Dixville Notch NH 26","short":"Dixville Notch"},{"r":"NH","rn":"New Hampshire","s":"franconia-notch","n":"Franconia Notch I-93","short":"Franconia Notch"},{"r":"NH","rn":"New Hampshire","s":"kancamagus-pass","n":"Kancamagus Pass NH 112","short":"Kancamagus Pass"},{"r":"NH","rn":"New Hampshire","s":"pinkham-notch","n":"Pinkham Notch NH 16","short":"Pinkham Notch"},{"r":"OR","rn":"Oregon","s":"bennett-pass","n":"Bennett Pass OR 35","short":"Bennett Pass"},{"r":"OR","rn":"Oregon","s":"deadman-pass","n":"Deadman Pass I-84","short":"Deadman Pass"},{"r":"OR","rn":"Oregon","s":"government-camp","n":"Government Camp US 26","short":"Government Camp"},{"r":"OR","rn":"Oregon","s":"mckenzie-pass","n":"McKenzie Pass OR 242","short":"McKenzie Pass"},{"r":"OR","rn":"Oregon","s":"santiam-pass","n":"Santiam Pass US 20","short":"Santiam Pass"},{"r":"OR","rn":"Oregon","s":"siskiyou-summit","n":"Siskiyou Summit I-5","short":"Siskiyou Summit"},{"r":"OR","rn":"Oregon","s":"willamette-pass","n":"Willamette Pass OR 58","short":"Willamette Pass"},{"r":"UT","rn":"Utah","s":"bald-mountain-pass","n":"Bald Mountain Pass UT 150","short":"Bald Mountain Pass"},{"r":"UT","rn":"Utah","s":"bear-lake-summit","n":"Bear Lake Summit US 89","short":"Bear Lake Summit"},{"r":"UT","rn":"Utah","s":"big-cottonwood-canyon","n":"Big Cottonwood Canyon UT 190","short":"Big Cottonwood Canyon"},{"r":"UT","rn":"Utah","s":"daniels-summit","n":"Daniels Summit US 40","short":"Daniels Summit"},{"r":"UT","rn":"Utah","s":"little-cottonwood-canyon","n":"Little Cottonwood Canyon UT 210","short":"Little Cottonwood Canyon"},{"r":"UT","rn":"Utah","s":"monte-cristo-summit","n":"Monte Cristo Summit UT 39","short":"Monte Cristo Summit"},{"r":"UT","rn":"Utah","s":"parleys-canyon","n":"Parleys Canyon I-80","short":"Parleys Canyon"},{"r":"UT","rn":"Utah","s":"provo-canyon","n":"Provo Canyon US 189","short":"Provo Canyon"},{"r":"UT","rn":"Utah","s":"sardine-summit","n":"Sardine Summit US 89","short":"Sardine Summit"},{"r":"UT","rn":"Utah","s":"soldier-summit","n":"Soldier Summit US 6","short":"Soldier Summit"},{"r":"VT","rn":"Vermont","s":"app-gap","n":"App Gap VT 17","short":"App Gap"},{"r":"VT","rn":"Vermont","s":"brandon-gap","n":"Brandon Gap VT 73","short":"Brandon Gap"},{"r":"VT","rn":"Vermont","s":"hazens-notch","n":"Hazens Notch VT 58","short":"Hazens Notch"},{"r":"VT","rn":"Vermont","s":"middlebury-gap","n":"Middlebury Gap VT 125","short":"Middlebury Gap"},{"r":"VT","rn":"Vermont","s":"smugglers-notch","n":"Smugglers Notch VT 108","short":"Smugglers Notch"},{"r":"WA","rn":"Washington","s":"blewett-pass","n":"Blewett Pass US 97","short":"Blewett Pass"},{"r":"WA","rn":"Washington","s":"cayuse-pass","n":"Cayuse Pass SR 410","short":"Cayuse Pass"},{"r":"WA","rn":"Washington","s":"chinook-pass","n":"Chinook Pass SR 410","short":"Chinook Pass"},{"r":"WA","rn":"Washington","s":"crystal-to-greenwater","n":"Crystal to Greenwater SR 410","short":"Crystal to Greenwater"},{"r":"WA","rn":"Washington","s":"disautel-pass","n":"Disautel Pass SR 155","short":"Disautel Pass"},{"r":"WA","rn":"Washington","s":"loup-loup","n":"Loup Loup SR 20","short":"Loup Loup"},{"r":"WA","rn":"Washington","s":"manastash-ridge","n":"Manastash Ridge US 97","short":"Manastash Ridge"},{"r":"WA","rn":"Washington","s":"mt-baker","n":"Mt Baker SR 542","short":"Mt Baker"},{"r":"WA","rn":"Washington","s":"north-cascades","n":"North Cascades SR 20","short":"North Cascades"},{"r":"WA","rn":"Washington","s":"satus-pass","n":"Satus Pass US 97","short":"Satus Pass"},{"r":"WA","rn":"Washington","s":"sherman-pass","n":"Sherman Pass SR 20","short":"Sherman Pass"},{"r":"WA","rn":"Washington","s":"snoqualmie-pass","n":"Snoqualmie Pass I-90","short":"Snoqualmie Pass"},{"r":"WA","rn":"Washington","s":"stevens-pass","n":"Stevens Pass US 2","short":"Stevens Pass"},{"r":"WA","rn":"Washington","s":"tiger-mountain","n":"Tiger Mountain SR 18","short":"Tiger Mountain"},{"r":"WA","rn":"Washington","s":"wauconda-pass","n":"Wauconda Pass SR 20","short":"Wauconda Pass"},{"r":"WA","rn":"Washington","s":"white-pass","n":"White Pass US 12","short":"White Pass"},{"r":"WY","rn":"Wyoming","s":"powder-river-pass","n":"Powder River Pass US 16","short":"Powder River Pass"},{"r":"WY","rn":"Wyoming","s":"sherman-summit","n":"Sherman Summit I-80","short":"Sherman Summit"},{"r":"WY","rn":"Wyoming","s":"south-pass","n":"South Pass WY 28","short":"South Pass"},{"r":"WY","rn":"Wyoming","s":"teton-pass","n":"Teton Pass WY 22","short":"Teton Pass"},{"r":"WY","rn":"Wyoming","s":"togwotee-pass","n":"Togwotee Pass US 26","short":"Togwotee Pass"}];
+  var SITE = "https://passchecker.app";
+  var reg = document.getElementById('w-region'), ps = document.getElementById('w-pass');
+  var frame = document.getElementById('w-frame'), code = document.getElementById('w-code');
+  var theme = 'dark';
+  var regions = [];
+  LIST.forEach(function (x) { if (regions.indexOf(x.r) === -1) regions.push(x.r); });
+  regions.forEach(function (r) {
+    var n = LIST.filter(function (x) { return x.r === r; })[0].rn;
+    reg.insertAdjacentHTML('beforeend', '<option value="' + r + '">' + n + '</option>');
+  });
+  function fillPasses(sel) {
+    ps.innerHTML = '';
+    LIST.filter(function (x) { return x.r === reg.value; }).forEach(function (x) {
+      var o = document.createElement('option'); o.value = x.s; o.textContent = x.n; ps.appendChild(o);
+    });
+    if (sel) ps.value = sel;
+  }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function update() {
+    var x = LIST.filter(function (p) { return p.r === reg.value && p.s === ps.value; })[0];
+    var path = x.r.toLowerCase() + '/' + x.s + '/';
+    var src = SITE + '/embed/' + path + (theme === 'light' ? '?theme=light' : '');
+    frame.src = '/embed/' + path + (theme === 'light' ? '?theme=light' : '');
+    document.getElementById('w-preview').className = 'preview' + (theme === 'light' ? ' light' : '');
+    code.value =
+      '<iframe src="' + src + '" title="' + esc(x.short) + ' live road status" width="100%" height="170" ' +
+      'style="border:0;max-width:420px;display:block" loading="lazy"></iframe>\n' +
+      '<p style="font-size:12px;margin:6px 0 0"><a href="' + SITE + '/passes/' + path + '">' + esc(x.short) +
+      ' road conditions</a> from Pass Checker</p>';
+  }
+  var want = (new URLSearchParams(location.search).get('pass') || '').split('/');
+  if (want[0] && regions.indexOf(want[0].toUpperCase()) !== -1) reg.value = want[0].toUpperCase();
+  fillPasses(want[1]);
+  if (!ps.value) fillPasses();
+  update();
+  reg.addEventListener('change', function () { fillPasses(); update(); });
+  ps.addEventListener('change', update);
+  document.querySelectorAll('[data-theme]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      theme = b.getAttribute('data-theme');
+      document.querySelectorAll('[data-theme]').forEach(function (o) { o.className = o === b ? 'on' : ''; });
+      update();
+    });
+  });
+  document.getElementById('w-copy').addEventListener('click', function () {
+    var btn = this;
+    code.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(code.value) : Promise.reject()).catch(function () { document.execCommand('copy'); })
+      .then(function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy code'; }, 1800); });
+  });
+})();
+</script>
+</main>
+<footer class="site-foot"><div class="fi">
+<div class="fl">Pass Checker//</div>
+<div class="links"><a href="/passes/">Live Status</a><a href="/accuracy/">Accuracy Report</a><a href="/privacy.html">Privacy Policy</a><a href="/widget/">Free Widget</a><a href="/press/">Press Kit</a><a href="https://mountainmediadigital.com">Mountain Media Digital</a></div>
+<div class="legal">Live conditions for 173 mountain passes across 30 US states and 2 Canadian provinces. Washington and British Columbia are free forever. For info only; always verify with your local DOT before travel.</div>
+<div>&copy; 2026 Mountain Media Digital LLC &nbsp;&middot;&nbsp; Not affiliated with any government agency.</div>
+</div></footer>
+</body></html>
