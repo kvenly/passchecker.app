@@ -50,6 +50,7 @@
     .nav-right a:hover { color: var(--fg); }
     .nav-dl { background: var(--green2); color: #fff !important; padding: 7px 16px; border-radius: 8px; font-weight: 600; font-size: 13px !important; transition: background 0.2s !important; }
     .nav-dl:hover { background: #15803d !important; }
+    @media (max-width: 640px) { .nav-right a:not(.nav-dl):not([href="/passes/"]) { display: none; } .nav-logo { white-space: nowrap; } }
 
     /* ── HERO ── */
     .hero {
@@ -78,6 +79,32 @@
     #lottie-bg svg { width: 100% !important; height: 100% !important; }
     /* Lift hero content above the animation. Each direct child needs its own
        position+z-index since z-index only applies to positioned elements. */
+    .hero-grid { position: relative; z-index: 2; width: 100%; max-width: 1120px; display: flex; flex-direction: column; align-items: center; gap: 56px; }
+    .hero-copy { display: flex; flex-direction: column; align-items: center; }
+    .hero-device { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .try-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); display: flex; align-items: center; gap: 8px; }
+    .try-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(34,197,94,0.6); animation: try-pulse 2s infinite; }
+    @keyframes try-pulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.55); } 70% { box-shadow: 0 0 0 9px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+    .phone { --s: 0.86; position: relative; padding: 12px; border-radius: 54px; background: #0b0b0b; border: 1px solid #2a2f37; box-shadow: 0 0 0 2px #050505, 0 30px 80px rgba(0,0,0,0.6), 0 0 60px rgba(34,197,94,0.12); }
+    .phone-screen { position: relative; overflow: hidden; border-radius: 42px; background: #05070a; width: calc(390px * var(--s)); height: calc(844px * var(--s)); }
+    .phone-status { height: calc(44px * var(--s)); display: flex; align-items: center; justify-content: space-between; padding: 0 calc(30px * var(--s)); font: 600 calc(14px * var(--s))/1 var(--sans, Inter, sans-serif); color: #f1f3f7; }
+    .phone-notch { position: absolute; top: calc(10px * var(--s)); left: 50%; transform: translateX(-50%); width: calc(110px * var(--s)); height: calc(30px * var(--s)); border-radius: 20px; background: #000; }
+    .phone iframe { display: block; width: 390px; height: 800px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; background: #05070a; }
+    @media (max-width: 440px) { .phone { --s: 0.8; } }
+    @media (max-width: 380px) { .phone { --s: 0.72; padding: 9px; border-radius: 46px; } .phone-screen { border-radius: 36px; } }
+    @media (min-width: 960px) and (max-height: 820px) { .phone { --s: 0.76; } }
+    .try-full { font-family: var(--mono); font-size: 12px; color: var(--dim); text-decoration: none; letter-spacing: 0.04em; }
+    .try-full:hover { color: var(--fg); }
+    .try-note { font-size: 12px !important; line-height: 1.6 !important; color: var(--dimmer) !important; max-width: 360px !important; margin: 0 !important; text-align: center; }
+    @media (min-width: 960px) {
+      .hero-grid { flex-direction: row; justify-content: space-between; align-items: center; gap: 64px; }
+      .hero-copy { align-items: flex-start; text-align: left; flex: 1; }
+      .hero-copy .hero-icon { margin: 0 0 28px; }
+      .hero-copy p { margin-left: 0; }
+      .hero-copy .hero-buttons { justify-content: flex-start; }
+      .hero-copy .stats { margin-left: 0; width: 100%; }
+      .try-full { display: none; }
+    }
     .hero .hero-icon,
     .hero .hero-eyebrow,
     .hero h1,
@@ -221,7 +248,15 @@
     .region-title .count { color: var(--dimmer); }
     .pass-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
     .pass-pill { background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; }
-    .pass-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+    .pass-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--dimmer); flex-shrink: 0; }
+    a.pass-pill { color: inherit; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+    a.pass-pill:hover { border-color: #16a34a; color: var(--fg); }
+    .pass-pill .pass-name { flex: 1; min-width: 0; }
+    .pass-dot.open { background: var(--green); } .pass-dot.restricted { background: #eab308; } .pass-dot.closed { background: #ef4444; }
+    .pass-pill .pst { font-family: 'Courier New', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dimmer); }
+    .pass-pill .pst.open { color: var(--green); } .pass-pill .pst.restricted { color: #eab308; } .pass-pill .pst.closed { color: #ef4444; }
+    .region-link { color: inherit; text-decoration: none; }
+    .region-link:hover { color: var(--green); }
     .pass-name { font-size: 13px; color: var(--dim); font-family: var(--mono); }
 
     /* ── DOWNLOAD CTA ── */
@@ -260,6 +295,8 @@
   <!-- HERO -->
   <div class="hero">
     <div id="lottie-bg"></div>
+    <div class="hero-grid">
+    <div class="hero-copy">
     <div class="hero-icon">
       <img src="icon.png" alt="Pass Checker app icon" style="width:96px;height:96px;border-radius:22px;display:block;" />
     </div>
@@ -293,7 +330,23 @@
       </div>
     </div>
 
-    <div class="hero-sub">Free for WA &amp; BC &nbsp;·&nbsp; <span>$4.99 unlocks every pass</span> &nbsp;·&nbsp; No ads &nbsp;·&nbsp; No subscription &nbsp;·&nbsp; iOS</div>
+    <div class="hero-sub">Free for WA &amp; BC &nbsp;·&nbsp; <span>$4.99 unlocks every pass</span> &nbsp;·&nbsp; No ads &nbsp;·&nbsp; No subscription &nbsp;·&nbsp; iOS &amp; Android</div>
+    </div>
+
+    <!-- The real app, live: Washington and BC, built from the app by scripts/build-demo.js -->
+    <div class="hero-device" id="try">
+      <div class="try-label"><span class="try-dot"></span>Live right now &middot; tap around</div>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span id="phone-time"></span><span class="phone-notch"></span><span>&#9679;&#9679;&#9679;</span></div>
+          <iframe src="/try/" title="Pass Checker app, live for Washington and British Columbia" loading="eager"></iframe>
+        </div>
+      </div>
+      <script>(function(){var t=document.getElementById('phone-time');function u(){var d=new Date();t.textContent=d.getHours()%12||12;t.textContent+=':'+String(d.getMinutes()).padStart(2,'0');}u();setInterval(u,30000);})();</script>
+      <a class="try-full" href="/try/">Open the app full screen &rarr;</a>
+      <p class="try-note">Live data from WSDOT and DriveBC. Washington and BC are free in the app; 30 more states and Alberta come with the $4.99 unlock. For info only, always check your DOT before you drive.</p>
+    </div>
+    </div>
   </div>
 
   <!-- SCREENSHOTS GALLERY -->
@@ -419,367 +472,367 @@
       <p class="passes-sub">From the Cascades to the Smokies to the Selkirks. New regions added at no extra cost. Your one-time unlock covers everything we ship.</p>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Washington &nbsp;<span style="color:var(--dim);font-weight:normal;">(free)</span></span><span class="count">16 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/wa/"><span>🇺🇸 Washington &nbsp;<span style="color:var(--dim);font-weight:normal;">(free)</span></span></a><span class="count">16 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Snoqualmie Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Stevens Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">White Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">North Cascades</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Mt Baker</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Blewett Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Cayuse Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Chinook Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Manastash Ridge</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Sherman Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Loup Loup Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Tiger Mountain</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Satus Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Disautel Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Wauconda Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Crystal to Greenwater</span></div>
+          <a class="pass-pill" href="/passes/wa/snoqualmie-pass/" data-r="WA" data-p="Snoqualmie Pass I-90"><span class="pass-dot"></span><span class="pass-name">Snoqualmie Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wa/stevens-pass/" data-r="WA" data-p="Stevens Pass US 2"><span class="pass-dot"></span><span class="pass-name">Stevens Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wa/white-pass/" data-r="WA" data-p="White Pass US 12"><span class="pass-dot"></span><span class="pass-name">White Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wa/north-cascades/" data-r="WA" data-p="North Cascades SR 20"><span class="pass-dot"></span><span class="pass-name">North Cascades</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wa/mt-baker/" data-r="WA" data-p="Mt Baker SR 542"><span class="pass-dot"></span><span class="pass-name">Mt Baker</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wa/blewett-pass/" data-r="WA" data-p="Blewett Pass US 97"><span class="pass-dot"></span><span class="pass-name">Blewett Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wa/cayuse-pass/" data-r="WA" data-p="Cayuse Pass SR 410"><span class="pass-dot"></span><span class="pass-name">Cayuse Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wa/chinook-pass/" data-r="WA" data-p="Chinook Pass SR 410"><span class="pass-dot"></span><span class="pass-name">Chinook Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wa/manastash-ridge/" data-r="WA" data-p="Manastash Ridge US 97"><span class="pass-dot"></span><span class="pass-name">Manastash Ridge</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wa/sherman-pass/" data-r="WA" data-p="Sherman Pass SR 20"><span class="pass-dot"></span><span class="pass-name">Sherman Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wa/loup-loup/" data-r="WA" data-p="Loup Loup SR 20"><span class="pass-dot"></span><span class="pass-name">Loup Loup Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wa/tiger-mountain/" data-r="WA" data-p="Tiger Mountain SR 18"><span class="pass-dot"></span><span class="pass-name">Tiger Mountain</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wa/satus-pass/" data-r="WA" data-p="Satus Pass US 97"><span class="pass-dot"></span><span class="pass-name">Satus Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wa/disautel-pass/" data-r="WA" data-p="Disautel Pass SR 155"><span class="pass-dot"></span><span class="pass-name">Disautel Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wa/wauconda-pass/" data-r="WA" data-p="Wauconda Pass SR 20"><span class="pass-dot"></span><span class="pass-name">Wauconda Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wa/crystal-to-greenwater/" data-r="WA" data-p="Crystal to Greenwater SR 410"><span class="pass-dot"></span><span class="pass-name">Crystal to Greenwater</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Oregon</span><span class="count">7 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/or/"><span>🇺🇸 Oregon</span></a><span class="count">7 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Santiam Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">McKenzie Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Willamette Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Deadman Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Siskiyou Summit</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Government Camp</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Bennett Pass</span></div>
+          <a class="pass-pill" href="/passes/or/santiam-pass/" data-r="OR" data-p="Santiam Pass US 20"><span class="pass-dot"></span><span class="pass-name">Santiam Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/or/mckenzie-pass/" data-r="OR" data-p="McKenzie Pass OR 242"><span class="pass-dot"></span><span class="pass-name">McKenzie Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/or/willamette-pass/" data-r="OR" data-p="Willamette Pass OR 58"><span class="pass-dot"></span><span class="pass-name">Willamette Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/or/deadman-pass/" data-r="OR" data-p="Deadman Pass I-84"><span class="pass-dot"></span><span class="pass-name">Deadman Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/or/siskiyou-summit/" data-r="OR" data-p="Siskiyou Summit I-5"><span class="pass-dot"></span><span class="pass-name">Siskiyou Summit</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/or/government-camp/" data-r="OR" data-p="Government Camp US 26"><span class="pass-dot"></span><span class="pass-name">Government Camp</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/or/bennett-pass/" data-r="OR" data-p="Bennett Pass OR 35"><span class="pass-dot"></span><span class="pass-name">Bennett Pass</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 California</span><span class="count">10 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/ca/"><span>🇺🇸 California</span></a><span class="count">10 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Donner Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Tioga Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Echo Summit</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Monitor Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Sonora Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Tejon Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Cajon Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Carson Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Ebbetts Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Luther Pass</span></div>
+          <a class="pass-pill" href="/passes/ca/donner-pass/" data-r="CA" data-p="Donner Pass I-80"><span class="pass-dot"></span><span class="pass-name">Donner Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ca/tioga-pass/" data-r="CA" data-p="Tioga Pass CA 120"><span class="pass-dot"></span><span class="pass-name">Tioga Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ca/echo-summit/" data-r="CA" data-p="Echo Summit US 50"><span class="pass-dot"></span><span class="pass-name">Echo Summit</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ca/monitor-pass/" data-r="CA" data-p="Monitor Pass CA 89"><span class="pass-dot"></span><span class="pass-name">Monitor Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ca/sonora-pass/" data-r="CA" data-p="Sonora Pass CA 108"><span class="pass-dot"></span><span class="pass-name">Sonora Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ca/tejon-pass/" data-r="CA" data-p="Tejon Pass I-5"><span class="pass-dot"></span><span class="pass-name">Tejon Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ca/cajon-pass/" data-r="CA" data-p="Cajon Pass I-15"><span class="pass-dot"></span><span class="pass-name">Cajon Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ca/carson-pass/" data-r="CA" data-p="Carson Pass CA 88"><span class="pass-dot"></span><span class="pass-name">Carson Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ca/ebbetts-pass/" data-r="CA" data-p="Ebbetts Pass CA 4"><span class="pass-dot"></span><span class="pass-name">Ebbetts Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ca/luther-pass/" data-r="CA" data-p="Luther Pass CA 89"><span class="pass-dot"></span><span class="pass-name">Luther Pass</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Nevada</span><span class="count">3 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/nv/"><span>🇺🇸 Nevada</span></a><span class="count">3 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Spooner Summit</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Mount Rose Summit</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Kingsbury Grade</span></div>
+          <a class="pass-pill" href="/passes/nv/spooner-summit/" data-r="NV" data-p="Spooner Summit US 50"><span class="pass-dot"></span><span class="pass-name">Spooner Summit</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/nv/mount-rose-summit/" data-r="NV" data-p="Mount Rose Summit NV 431"><span class="pass-dot"></span><span class="pass-name">Mount Rose Summit</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/nv/kingsbury-grade/" data-r="NV" data-p="Kingsbury Grade NV 207"><span class="pass-dot"></span><span class="pass-name">Kingsbury Grade</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Idaho</span><span class="count">8 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/id/"><span>🇺🇸 Idaho</span></a><span class="count">8 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Fourth of July Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Galena Summit</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Lolo Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Lost Trail Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Monida Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">White Bird Hill</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Targhee Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Banner Summit</span></div>
+          <a class="pass-pill" href="/passes/id/fourth-of-july-pass/" data-r="ID" data-p="Fourth of July Pass I-90"><span class="pass-dot"></span><span class="pass-name">Fourth of July Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/id/galena-summit/" data-r="ID" data-p="Galena Summit ID 75"><span class="pass-dot"></span><span class="pass-name">Galena Summit</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/id/lolo-pass/" data-r="ID" data-p="Lolo Pass US 12"><span class="pass-dot"></span><span class="pass-name">Lolo Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/id/lost-trail-pass/" data-r="ID" data-p="Lost Trail Pass US 93"><span class="pass-dot"></span><span class="pass-name">Lost Trail Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/id/monida-pass/" data-r="ID" data-p="Monida Pass I-15"><span class="pass-dot"></span><span class="pass-name">Monida Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/id/white-bird-hill/" data-r="ID" data-p="White Bird Hill US 95"><span class="pass-dot"></span><span class="pass-name">White Bird Hill</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/id/targhee-pass/" data-r="ID" data-p="Targhee Pass US 20"><span class="pass-dot"></span><span class="pass-name">Targhee Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/id/banner-summit/" data-r="ID" data-p="Banner Summit ID 21"><span class="pass-dot"></span><span class="pass-name">Banner Summit</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Montana</span><span class="count">6 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/mt/"><span>🇺🇸 Montana</span></a><span class="count">6 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Marias Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Rogers Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">MacDonald Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Lookout Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Bozeman Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Homestake Pass</span></div>
+          <a class="pass-pill" href="/passes/mt/marias-pass/" data-r="MT" data-p="Marias Pass US 2"><span class="pass-dot"></span><span class="pass-name">Marias Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/mt/rogers-pass/" data-r="MT" data-p="Rogers Pass US 12"><span class="pass-dot"></span><span class="pass-name">Rogers Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/mt/macdonald-pass/" data-r="MT" data-p="MacDonald Pass US 12"><span class="pass-dot"></span><span class="pass-name">MacDonald Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/mt/lookout-pass/" data-r="MT" data-p="Lookout Pass I-90"><span class="pass-dot"></span><span class="pass-name">Lookout Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/mt/bozeman-pass/" data-r="MT" data-p="Bozeman Pass I-90"><span class="pass-dot"></span><span class="pass-name">Bozeman Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/mt/homestake-pass/" data-r="MT" data-p="Homestake Pass I-90"><span class="pass-dot"></span><span class="pass-name">Homestake Pass</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Wyoming</span><span class="count">5 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/wy/"><span>🇺🇸 Wyoming</span></a><span class="count">5 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Togwotee Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Teton Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">South Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Powder River Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Sherman Summit</span></div>
+          <a class="pass-pill" href="/passes/wy/togwotee-pass/" data-r="WY" data-p="Togwotee Pass US 26"><span class="pass-dot"></span><span class="pass-name">Togwotee Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wy/teton-pass/" data-r="WY" data-p="Teton Pass WY 22"><span class="pass-dot"></span><span class="pass-name">Teton Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wy/south-pass/" data-r="WY" data-p="South Pass WY 28"><span class="pass-dot"></span><span class="pass-name">South Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wy/powder-river-pass/" data-r="WY" data-p="Powder River Pass US 16"><span class="pass-dot"></span><span class="pass-name">Powder River Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wy/sherman-summit/" data-r="WY" data-p="Sherman Summit I-80"><span class="pass-dot"></span><span class="pass-name">Sherman Summit</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Colorado</span><span class="count">19 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/co/"><span>🇺🇸 Colorado</span></a><span class="count">19 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Vail Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Loveland Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Eisenhower Tunnel</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Berthoud Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Wolf Creek Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Monarch Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Independence Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Rabbit Ears Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Red Mountain Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Molas Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Coal Bank Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Hoosier Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Fremont Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Cameron Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">La Veta Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Tennessee Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Lizard Head Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">McClure Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Trail Ridge Road</span></div>
+          <a class="pass-pill" href="/passes/co/vail-pass/" data-r="CO" data-p="Vail Pass I-70"><span class="pass-dot"></span><span class="pass-name">Vail Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/co/loveland-pass/" data-r="CO" data-p="Loveland Pass US 6"><span class="pass-dot"></span><span class="pass-name">Loveland Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/co/eisenhower-tunnel/" data-r="CO" data-p="Eisenhower Tunnel I-70"><span class="pass-dot"></span><span class="pass-name">Eisenhower Tunnel</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/co/berthoud-pass/" data-r="CO" data-p="Berthoud Pass US 40"><span class="pass-dot"></span><span class="pass-name">Berthoud Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/co/wolf-creek-pass/" data-r="CO" data-p="Wolf Creek Pass US 160"><span class="pass-dot"></span><span class="pass-name">Wolf Creek Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/co/monarch-pass/" data-r="CO" data-p="Monarch Pass US 50"><span class="pass-dot"></span><span class="pass-name">Monarch Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/co/independence-pass/" data-r="CO" data-p="Independence Pass CO 82"><span class="pass-dot"></span><span class="pass-name">Independence Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/co/rabbit-ears-pass/" data-r="CO" data-p="Rabbit Ears Pass US 40"><span class="pass-dot"></span><span class="pass-name">Rabbit Ears Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/co/red-mountain-pass/" data-r="CO" data-p="Red Mountain Pass US 550"><span class="pass-dot"></span><span class="pass-name">Red Mountain Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/co/molas-pass/" data-r="CO" data-p="Molas Pass US 550"><span class="pass-dot"></span><span class="pass-name">Molas Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/co/coal-bank-pass/" data-r="CO" data-p="Coal Bank Pass US 550"><span class="pass-dot"></span><span class="pass-name">Coal Bank Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/co/hoosier-pass/" data-r="CO" data-p="Hoosier Pass CO 9"><span class="pass-dot"></span><span class="pass-name">Hoosier Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/co/fremont-pass/" data-r="CO" data-p="Fremont Pass CO 91"><span class="pass-dot"></span><span class="pass-name">Fremont Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/co/cameron-pass/" data-r="CO" data-p="Cameron Pass CO 14"><span class="pass-dot"></span><span class="pass-name">Cameron Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/co/la-veta-pass/" data-r="CO" data-p="La Veta Pass US 160"><span class="pass-dot"></span><span class="pass-name">La Veta Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/co/tennessee-pass/" data-r="CO" data-p="Tennessee Pass US 24"><span class="pass-dot"></span><span class="pass-name">Tennessee Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/co/lizard-head-pass/" data-r="CO" data-p="Lizard Head Pass CO 145"><span class="pass-dot"></span><span class="pass-name">Lizard Head Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/co/mcclure-pass/" data-r="CO" data-p="McClure Pass CO 133"><span class="pass-dot"></span><span class="pass-name">McClure Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/co/trail-ridge-road/" data-r="CO" data-p="Trail Ridge Road US 34"><span class="pass-dot"></span><span class="pass-name">Trail Ridge Road</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Utah</span><span class="count">10 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/ut/"><span>🇺🇸 Utah</span></a><span class="count">10 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Parleys Canyon</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Little Cottonwood Canyon</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Big Cottonwood Canyon</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Soldier Summit</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Sardine Summit</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Bear Lake Summit</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Daniels Summit</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Provo Canyon</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Bald Mountain Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Monte Cristo</span></div>
+          <a class="pass-pill" href="/passes/ut/parleys-canyon/" data-r="UT" data-p="Parleys Canyon I-80"><span class="pass-dot"></span><span class="pass-name">Parleys Canyon</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ut/little-cottonwood-canyon/" data-r="UT" data-p="Little Cottonwood Canyon UT 210"><span class="pass-dot"></span><span class="pass-name">Little Cottonwood Canyon</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ut/big-cottonwood-canyon/" data-r="UT" data-p="Big Cottonwood Canyon UT 190"><span class="pass-dot"></span><span class="pass-name">Big Cottonwood Canyon</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ut/soldier-summit/" data-r="UT" data-p="Soldier Summit US 6"><span class="pass-dot"></span><span class="pass-name">Soldier Summit</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ut/sardine-summit/" data-r="UT" data-p="Sardine Summit US 89"><span class="pass-dot"></span><span class="pass-name">Sardine Summit</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ut/bear-lake-summit/" data-r="UT" data-p="Bear Lake Summit US 89"><span class="pass-dot"></span><span class="pass-name">Bear Lake Summit</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ut/daniels-summit/" data-r="UT" data-p="Daniels Summit US 40"><span class="pass-dot"></span><span class="pass-name">Daniels Summit</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ut/provo-canyon/" data-r="UT" data-p="Provo Canyon US 189"><span class="pass-dot"></span><span class="pass-name">Provo Canyon</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ut/bald-mountain-pass/" data-r="UT" data-p="Bald Mountain Pass UT 150"><span class="pass-dot"></span><span class="pass-name">Bald Mountain Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ut/monte-cristo-summit/" data-r="UT" data-p="Monte Cristo Summit UT 39"><span class="pass-dot"></span><span class="pass-name">Monte Cristo</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Arizona</span><span class="count">5 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/az/"><span>🇺🇸 Arizona</span></a><span class="count">5 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Mingus Mountain</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Oak Creek Canyon</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Sitgreaves Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Arizona Divide</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Salt River Canyon</span></div>
+          <a class="pass-pill" href="/passes/az/mingus-mountain/" data-r="AZ" data-p="Mingus Mountain AZ 89A"><span class="pass-dot"></span><span class="pass-name">Mingus Mountain</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/az/oak-creek-canyon/" data-r="AZ" data-p="Oak Creek Canyon US 89A"><span class="pass-dot"></span><span class="pass-name">Oak Creek Canyon</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/az/sitgreaves-pass/" data-r="AZ" data-p="Sitgreaves Pass AZ 66"><span class="pass-dot"></span><span class="pass-name">Sitgreaves Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/az/arizona-divide/" data-r="AZ" data-p="Arizona Divide I-40"><span class="pass-dot"></span><span class="pass-name">Arizona Divide</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/az/salt-river-canyon/" data-r="AZ" data-p="Salt River Canyon US 60"><span class="pass-dot"></span><span class="pass-name">Salt River Canyon</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 New Mexico</span><span class="count">3 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/nm/"><span>🇺🇸 New Mexico</span></a><span class="count">3 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Raton Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Glorieta Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Tijeras Pass</span></div>
+          <a class="pass-pill" href="/passes/nm/raton-pass/" data-r="NM" data-p="Raton Pass I-25"><span class="pass-dot"></span><span class="pass-name">Raton Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/nm/glorieta-pass/" data-r="NM" data-p="Glorieta Pass I-25"><span class="pass-dot"></span><span class="pass-name">Glorieta Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/nm/tijeras-pass/" data-r="NM" data-p="Tijeras Pass I-40"><span class="pass-dot"></span><span class="pass-name">Tijeras Pass</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Alaska</span><span class="count">4 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/ak/"><span>🇺🇸 Alaska</span></a><span class="count">4 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Thompson Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Hatcher Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Isabel Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">White Pass</span></div>
+          <a class="pass-pill" href="/passes/ak/thompson-pass/" data-r="AK" data-p="Thompson Pass Richardson Hwy"><span class="pass-dot"></span><span class="pass-name">Thompson Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ak/hatcher-pass/" data-r="AK" data-p="Hatcher Pass AK 1"><span class="pass-dot"></span><span class="pass-name">Hatcher Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ak/isabel-pass/" data-r="AK" data-p="Isabel Pass Richardson Hwy"><span class="pass-dot"></span><span class="pass-name">Isabel Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ak/white-pass/" data-r="AK" data-p="White Pass South Klondike Hwy"><span class="pass-dot"></span><span class="pass-name">White Pass</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Hawaii</span><span class="count">2 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/hi/"><span>🇺🇸 Hawaii</span></a><span class="count">2 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Mauna Kea Access Rd</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Saddle Road</span></div>
+          <a class="pass-pill" href="/passes/hi/mauna-kea-access-road/" data-r="HI" data-p="Mauna Kea Access Road HI 200"><span class="pass-dot"></span><span class="pass-name">Mauna Kea Access Rd</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/hi/saddle-road/" data-r="HI" data-p="Saddle Road HI 200"><span class="pass-dot"></span><span class="pass-name">Saddle Road</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Vermont</span><span class="count">5 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/vt/"><span>🇺🇸 Vermont</span></a><span class="count">5 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Smugglers Notch</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">App Gap</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Brandon Gap</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Middlebury Gap</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Hazens Notch</span></div>
+          <a class="pass-pill" href="/passes/vt/smugglers-notch/" data-r="VT" data-p="Smugglers Notch VT 108"><span class="pass-dot"></span><span class="pass-name">Smugglers Notch</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/vt/app-gap/" data-r="VT" data-p="App Gap VT 17"><span class="pass-dot"></span><span class="pass-name">App Gap</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/vt/brandon-gap/" data-r="VT" data-p="Brandon Gap VT 73"><span class="pass-dot"></span><span class="pass-name">Brandon Gap</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/vt/middlebury-gap/" data-r="VT" data-p="Middlebury Gap VT 125"><span class="pass-dot"></span><span class="pass-name">Middlebury Gap</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/vt/hazens-notch/" data-r="VT" data-p="Hazens Notch VT 58"><span class="pass-dot"></span><span class="pass-name">Hazens Notch</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 New Hampshire</span><span class="count">5 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/nh/"><span>🇺🇸 New Hampshire</span></a><span class="count">5 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Crawford Notch</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Franconia Notch</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Pinkham Notch</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Kancamagus Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Dixville Notch</span></div>
+          <a class="pass-pill" href="/passes/nh/crawford-notch/" data-r="NH" data-p="Crawford Notch US 302"><span class="pass-dot"></span><span class="pass-name">Crawford Notch</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/nh/franconia-notch/" data-r="NH" data-p="Franconia Notch I-93"><span class="pass-dot"></span><span class="pass-name">Franconia Notch</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/nh/pinkham-notch/" data-r="NH" data-p="Pinkham Notch NH 16"><span class="pass-dot"></span><span class="pass-name">Pinkham Notch</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/nh/kancamagus-pass/" data-r="NH" data-p="Kancamagus Pass NH 112"><span class="pass-dot"></span><span class="pass-name">Kancamagus Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/nh/dixville-notch/" data-r="NH" data-p="Dixville Notch NH 26"><span class="pass-dot"></span><span class="pass-name">Dixville Notch</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Maine</span><span class="count">4 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/me/"><span>🇺🇸 Maine</span></a><span class="count">4 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Height of Land</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Grafton Notch</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Evans Notch</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Carrabassett Valley</span></div>
+          <a class="pass-pill" href="/passes/me/height-of-land/" data-r="ME" data-p="Height of Land ME 17"><span class="pass-dot"></span><span class="pass-name">Height of Land</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/me/grafton-notch/" data-r="ME" data-p="Grafton Notch ME 26"><span class="pass-dot"></span><span class="pass-name">Grafton Notch</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/me/evans-notch/" data-r="ME" data-p="Evans Notch ME 113"><span class="pass-dot"></span><span class="pass-name">Evans Notch</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/me/carrabassett-valley/" data-r="ME" data-p="Carrabassett Valley ME 27"><span class="pass-dot"></span><span class="pass-name">Carrabassett Valley</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Massachusetts</span><span class="count">3 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/ma/"><span>🇺🇸 Massachusetts</span></a><span class="count">3 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Mohawk Trail Hairpin</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Whitcomb Summit</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Jacobs Ladder</span></div>
+          <a class="pass-pill" href="/passes/ma/mohawk-trail-hairpin/" data-r="MA" data-p="Mohawk Trail Hairpin MA 2"><span class="pass-dot"></span><span class="pass-name">Mohawk Trail Hairpin</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ma/whitcomb-summit/" data-r="MA" data-p="Whitcomb Summit MA 2"><span class="pass-dot"></span><span class="pass-name">Whitcomb Summit</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ma/jacobs-ladder/" data-r="MA" data-p="Jacobs Ladder US 20"><span class="pass-dot"></span><span class="pass-name">Jacobs Ladder</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Pennsylvania</span><span class="count">5 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/pa/"><span>🇺🇸 Pennsylvania</span></a><span class="count">5 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Allegheny Mountain</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Tuscarora Summit</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Laurel Hill</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Blue Mountain</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Kittatinny Mountain</span></div>
+          <a class="pass-pill" href="/passes/pa/allegheny-mountain/" data-r="PA" data-p="Allegheny Mountain I-76"><span class="pass-dot"></span><span class="pass-name">Allegheny Mountain</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/pa/tuscarora-summit/" data-r="PA" data-p="Tuscarora Summit I-76"><span class="pass-dot"></span><span class="pass-name">Tuscarora Summit</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/pa/laurel-hill/" data-r="PA" data-p="Laurel Hill US 30"><span class="pass-dot"></span><span class="pass-name">Laurel Hill</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/pa/blue-mountain/" data-r="PA" data-p="Blue Mountain I-78"><span class="pass-dot"></span><span class="pass-name">Blue Mountain</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/pa/kittatinny-mountain/" data-r="PA" data-p="Kittatinny Mountain I-80"><span class="pass-dot"></span><span class="pass-name">Kittatinny Mountain</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Maryland</span><span class="count">3 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/md/"><span>🇺🇸 Maryland</span></a><span class="count">3 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Sideling Hill</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Big Savage Mountain</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Polish Mountain</span></div>
+          <a class="pass-pill" href="/passes/md/sideling-hill/" data-r="MD" data-p="Sideling Hill I-68"><span class="pass-dot"></span><span class="pass-name">Sideling Hill</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/md/big-savage-mountain/" data-r="MD" data-p="Big Savage Mountain I-68"><span class="pass-dot"></span><span class="pass-name">Big Savage Mountain</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/md/polish-mountain/" data-r="MD" data-p="Polish Mountain I-68"><span class="pass-dot"></span><span class="pass-name">Polish Mountain</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 West Virginia</span><span class="count">5 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/wv/"><span>🇺🇸 West Virginia</span></a><span class="count">5 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Allegheny Front</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Cheat Mountain</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Spruce Mountain</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Canaan Valley Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Sandstone Mountain</span></div>
+          <a class="pass-pill" href="/passes/wv/allegheny-front/" data-r="WV" data-p="Allegheny Front US 33"><span class="pass-dot"></span><span class="pass-name">Allegheny Front</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wv/cheat-mountain/" data-r="WV" data-p="Cheat Mountain US 250"><span class="pass-dot"></span><span class="pass-name">Cheat Mountain</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wv/spruce-mountain/" data-r="WV" data-p="Spruce Mountain WV 28"><span class="pass-dot"></span><span class="pass-name">Spruce Mountain</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wv/canaan-valley-pass/" data-r="WV" data-p="Canaan Valley Pass WV 32"><span class="pass-dot"></span><span class="pass-name">Canaan Valley Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/wv/sandstone-mountain/" data-r="WV" data-p="Sandstone Mountain I-64"><span class="pass-dot"></span><span class="pass-name">Sandstone Mountain</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Virginia</span><span class="count">4 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/va/"><span>🇺🇸 Virginia</span></a><span class="count">4 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Afton Mountain</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Fancy Gap</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Big Walker Mountain</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Goshen Pass</span></div>
+          <a class="pass-pill" href="/passes/va/afton-mountain/" data-r="VA" data-p="Afton Mountain I-64"><span class="pass-dot"></span><span class="pass-name">Afton Mountain</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/va/fancy-gap/" data-r="VA" data-p="Fancy Gap I-77"><span class="pass-dot"></span><span class="pass-name">Fancy Gap</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/va/big-walker-mountain/" data-r="VA" data-p="Big Walker Mountain I-77"><span class="pass-dot"></span><span class="pass-name">Big Walker Mountain</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/va/goshen-pass/" data-r="VA" data-p="Goshen Pass VA 39"><span class="pass-dot"></span><span class="pass-name">Goshen Pass</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Kentucky</span><span class="count">2 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/ky/"><span>🇺🇸 Kentucky</span></a><span class="count">2 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Pine Mountain</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Pound Gap</span></div>
+          <a class="pass-pill" href="/passes/ky/pine-mountain/" data-r="KY" data-p="Pine Mountain US 119"><span class="pass-dot"></span><span class="pass-name">Pine Mountain</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ky/pound-gap/" data-r="KY" data-p="Pound Gap US 23"><span class="pass-dot"></span><span class="pass-name">Pound Gap</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Tennessee</span><span class="count">5 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/tn/"><span>🇺🇸 Tennessee</span></a><span class="count">5 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Newfound Gap</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Roan Mountain</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Cherohala Skyway</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Iron Mountain Gap</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Cumberland Gap</span></div>
+          <a class="pass-pill" href="/passes/tn/newfound-gap/" data-r="TN" data-p="Newfound Gap US 441"><span class="pass-dot"></span><span class="pass-name">Newfound Gap</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/tn/roan-mountain/" data-r="TN" data-p="Roan Mountain TN 143"><span class="pass-dot"></span><span class="pass-name">Roan Mountain</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/tn/cherohala-skyway/" data-r="TN" data-p="Cherohala Skyway TN 165"><span class="pass-dot"></span><span class="pass-name">Cherohala Skyway</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/tn/iron-mountain-gap/" data-r="TN" data-p="Iron Mountain Gap US 19E"><span class="pass-dot"></span><span class="pass-name">Iron Mountain Gap</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/tn/cumberland-gap/" data-r="TN" data-p="Cumberland Gap US 25E"><span class="pass-dot"></span><span class="pass-name">Cumberland Gap</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 North Carolina</span><span class="count">5 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/nc/"><span>🇺🇸 North Carolina</span></a><span class="count">5 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Beech Mountain</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Wayah Gap</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Sams Gap</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Soco Gap</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Hickory Nut Gap</span></div>
+          <a class="pass-pill" href="/passes/nc/beech-mountain/" data-r="NC" data-p="Beech Mountain NC 184"><span class="pass-dot"></span><span class="pass-name">Beech Mountain</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/nc/wayah-gap/" data-r="NC" data-p="Wayah Gap US 64"><span class="pass-dot"></span><span class="pass-name">Wayah Gap</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/nc/sams-gap/" data-r="NC" data-p="Sams Gap I-26"><span class="pass-dot"></span><span class="pass-name">Sams Gap</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/nc/soco-gap/" data-r="NC" data-p="Soco Gap US 19"><span class="pass-dot"></span><span class="pass-name">Soco Gap</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/nc/hickory-nut-gap/" data-r="NC" data-p="Hickory Nut Gap US 74A"><span class="pass-dot"></span><span class="pass-name">Hickory Nut Gap</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 South Carolina</span><span class="count">1 pass</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/sc/"><span>🇺🇸 South Carolina</span></a><span class="count">1 pass</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Caesars Head</span></div>
+          <a class="pass-pill" href="/passes/sc/caesars-head/" data-r="SC" data-p="Caesars Head US 276"><span class="pass-dot"></span><span class="pass-name">Caesars Head</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Georgia</span><span class="count">3 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/ga/"><span>🇺🇸 Georgia</span></a><span class="count">3 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Unicoi Gap</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Neels Gap</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Hogpen Gap</span></div>
+          <a class="pass-pill" href="/passes/ga/unicoi-gap/" data-r="GA" data-p="Unicoi Gap GA 75"><span class="pass-dot"></span><span class="pass-name">Unicoi Gap</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ga/neels-gap/" data-r="GA" data-p="Neels Gap US 19"><span class="pass-dot"></span><span class="pass-name">Neels Gap</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ga/hogpen-gap/" data-r="GA" data-p="Hogpen Gap GA 348"><span class="pass-dot"></span><span class="pass-name">Hogpen Gap</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 South Dakota</span><span class="count">3 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/sd/"><span>🇺🇸 South Dakota</span></a><span class="count">3 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Iron Mountain Road</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Spearfish Canyon</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Needles Highway</span></div>
+          <a class="pass-pill" href="/passes/sd/iron-mountain-road/" data-r="SD" data-p="Iron Mountain Road US 16A"><span class="pass-dot"></span><span class="pass-name">Iron Mountain Road</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/sd/spearfish-canyon/" data-r="SD" data-p="Spearfish Canyon US 14A"><span class="pass-dot"></span><span class="pass-name">Spearfish Canyon</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/sd/needles-highway/" data-r="SD" data-p="Needles Highway SD 87"><span class="pass-dot"></span><span class="pass-name">Needles Highway</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Oklahoma</span><span class="count">1 pass</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/ok/"><span>🇺🇸 Oklahoma</span></a><span class="count">1 pass</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Winding Stair Mountain</span></div>
+          <a class="pass-pill" href="/passes/ok/winding-stair-mountain/" data-r="OK" data-p="Winding Stair Mountain OK 1"><span class="pass-dot"></span><span class="pass-name">Winding Stair Mountain</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Arkansas</span><span class="count">3 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/ar/"><span>🇺🇸 Arkansas</span></a><span class="count">3 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Rich Mountain</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Mount Magazine</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Pig Trail</span></div>
+          <a class="pass-pill" href="/passes/ar/rich-mountain/" data-r="AR" data-p="Rich Mountain AR 88"><span class="pass-dot"></span><span class="pass-name">Rich Mountain</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ar/mount-magazine/" data-r="AR" data-p="Mount Magazine AR 309"><span class="pass-dot"></span><span class="pass-name">Mount Magazine</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ar/pig-trail/" data-r="AR" data-p="Pig Trail AR 23"><span class="pass-dot"></span><span class="pass-name">Pig Trail</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇺🇸 Texas</span><span class="count">3 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/tx/"><span>🇺🇸 Texas</span></a><span class="count">3 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Guadalupe Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Davis Mountains</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Wild Rose Pass</span></div>
+          <a class="pass-pill" href="/passes/tx/guadalupe-pass/" data-r="TX" data-p="Guadalupe Pass US 62"><span class="pass-dot"></span><span class="pass-name">Guadalupe Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/tx/davis-mountains/" data-r="TX" data-p="Davis Mountains TX 118"><span class="pass-dot"></span><span class="pass-name">Davis Mountains</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/tx/wild-rose-pass/" data-r="TX" data-p="Wild Rose Pass TX 17"><span class="pass-dot"></span><span class="pass-name">Wild Rose Pass</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇨🇦 British Columbia &nbsp;<span style="color:var(--dim);font-weight:normal;">(free)</span></span><span class="count">9 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/bc/"><span>🇨🇦 British Columbia &nbsp;<span style="color:var(--dim);font-weight:normal;">(free)</span></span></a><span class="count">9 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Coquihalla Summit</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Allison Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Kootenay Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Rogers Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Pine Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Yellowhead Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Duffey Lake Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Blueberry-Paulson</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Eagle Pass</span></div>
+          <a class="pass-pill" href="/passes/bc/coquihalla-summit/" data-r="BC" data-p="Coquihalla Summit Hwy 5"><span class="pass-dot"></span><span class="pass-name">Coquihalla Summit</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/bc/allison-pass/" data-r="BC" data-p="Allison Pass Hwy 3"><span class="pass-dot"></span><span class="pass-name">Allison Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/bc/kootenay-pass/" data-r="BC" data-p="Kootenay Pass Hwy 3"><span class="pass-dot"></span><span class="pass-name">Kootenay Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/bc/rogers-pass/" data-r="BC" data-p="Rogers Pass Hwy 1"><span class="pass-dot"></span><span class="pass-name">Rogers Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/bc/pine-pass/" data-r="BC" data-p="Pine Pass Hwy 97"><span class="pass-dot"></span><span class="pass-name">Pine Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/bc/yellowhead-pass/" data-r="BC" data-p="Yellowhead Pass Hwy 16"><span class="pass-dot"></span><span class="pass-name">Yellowhead Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/bc/duffey-lake-pass/" data-r="BC" data-p="Duffey Lake Pass Hwy 99"><span class="pass-dot"></span><span class="pass-name">Duffey Lake Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/bc/blueberry-paulson-summit/" data-r="BC" data-p="Blueberry-Paulson Summit Hwy 3"><span class="pass-dot"></span><span class="pass-name">Blueberry-Paulson</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/bc/eagle-pass/" data-r="BC" data-p="Eagle Pass Hwy 1"><span class="pass-dot"></span><span class="pass-name">Eagle Pass</span><span class="pst"></span></a>
         </div>
       </div>
 
       <div class="region-group">
-        <div class="region-title"><span>🇨🇦 Alberta</span><span class="count">6 passes</span></div>
+        <div class="region-title"><a class="region-link" href="/passes/ab/"><span>🇨🇦 Alberta</span></a><span class="count">6 passes</span></div>
         <div class="pass-list">
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Highwood Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Bow Summit</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Sunwapta Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Vermilion Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Kicking Horse Pass</span></div>
-          <div class="pass-pill"><div class="pass-dot"></div><span class="pass-name">Crowsnest Pass</span></div>
+          <a class="pass-pill" href="/passes/ab/highwood-pass/" data-r="AB" data-p="Highwood Pass Hwy 40"><span class="pass-dot"></span><span class="pass-name">Highwood Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ab/bow-summit/" data-r="AB" data-p="Bow Summit Hwy 93"><span class="pass-dot"></span><span class="pass-name">Bow Summit</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ab/sunwapta-pass/" data-r="AB" data-p="Sunwapta Pass Hwy 93"><span class="pass-dot"></span><span class="pass-name">Sunwapta Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ab/vermilion-pass/" data-r="AB" data-p="Vermilion Pass Hwy 93"><span class="pass-dot"></span><span class="pass-name">Vermilion Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ab/kicking-horse-pass/" data-r="AB" data-p="Kicking Horse Pass Hwy 1"><span class="pass-dot"></span><span class="pass-name">Kicking Horse Pass</span><span class="pst"></span></a>
+          <a class="pass-pill" href="/passes/ab/crowsnest-pass/" data-r="AB" data-p="Crowsnest Pass Hwy 3"><span class="pass-dot"></span><span class="pass-name">Crowsnest Pass</span><span class="pst"></span></a>
         </div>
       </div>
     </div>
@@ -845,5 +898,27 @@
     })();
   </script>
 
+<!-- coverage-live:start -->
+<script>
+(function () {
+  var API = 'https://pass-checker-api.onrender.com';
+  ["WA","BC","CO","CA","UT","ID","AZ","NV","AK","GA","AB","VT","NH","ME","OR","MT","WY"].forEach(function (code) {
+    fetch(API + '/passes/' + code).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.data) return;
+      var byName = {};
+      d.data.forEach(function (p) { byName[p.name] = p.status; });
+      document.querySelectorAll('.pass-pill[data-r="' + code + '"]').forEach(function (el) {
+        var st = byName[el.getAttribute('data-p')];
+        if (!st) return;
+        el.querySelector('.pass-dot').className = 'pass-dot ' + st;
+        var label = el.querySelector('.pst');
+        label.className = 'pst ' + st;
+        label.textContent = st === 'restricted' ? 'open*' : st;
+      });
+    }).catch(function () {});
+  });
+})();
+</script>
+<!-- coverage-live:end -->
 </body>
 </html>
