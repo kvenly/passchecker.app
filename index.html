@@ -149,6 +149,18 @@
     .hero-sub span { color: var(--green); }
     .hero-sub em, .hero-sub span { font-style: normal; white-space: nowrap; }
 
+
+    /* ── HOME SCREEN WIDGETS ── */
+    #widgets { padding: 96px 24px; background: var(--bg); border-top: 1px solid var(--border); }
+    .widgets-inner { max-width: 1040px; margin: 0 auto; display: grid; gap: 48px; align-items: center; }
+    .widgets-copy h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: var(--fg); margin-bottom: 16px; }
+    .widgets-copy p { color: var(--dim); font-size: 16px; line-height: 1.7; max-width: 440px; }
+    .widgets-copy .widgets-note { margin-top: 14px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--green); }
+    .widgets-stack { display: flex; flex-direction: column; gap: 18px; }
+    .widgets-stack img { display: block; width: 100%; max-width: 460px; height: auto; border-radius: 22px; clip-path: inset(1px round 22px); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+    .widgets-stack img:nth-child(2) { margin-left: auto; }
+    @media (min-width: 900px) { .widgets-inner { grid-template-columns: 1fr 1.1fr; gap: 64px; } }
+
     /* ── STATS STRIP ── */
     .stats {
       max-width: 720px; margin: 48px auto 0;
@@ -335,79 +347,21 @@
     </div>
   </div>
 
-  <!-- SCREENSHOTS GALLERY -->
-  <section id="screenshots">
-    <div class="screenshots-inner">
-      <div class="section-label">// see it</div>
-      <h2>Built to be glanced at, not stared at</h2>
-      <p class="screenshots-sub">Every screen is information-first, with a terminal aesthetic that respects your time and your data.</p>
-      <div class="gallery" id="gallery">
-        <!-- Featured "phone": all images stacked, cross-fade between them -->
-        <div class="gallery-stage" id="gallery-stage">
-          <img src="/img/Hero.png"         alt="Snoqualmie Pass OPEN status with summit temperature and weather alerts" data-caption="Pass conditions, glanceable" class="active" />
-          <img src="/img/Camera.png"       alt="Live DOT camera feeds at Tinkham Road and Denny Creek on I-90" data-caption="Live DOT cameras at every pass" loading="lazy" />
-          <img src="/img/States.png"       alt="State picker with Washington marked free, US states and Canadian provinces" data-caption="30 US states · 2 Canadian provinces" loading="lazy" />
-          <img src="/img/Closed.png"       alt="Closed mountain pass with travel restrictions" data-caption="Closures, alerts, restrictions" loading="lazy" />
-          <img src="/img/Paywall.png"      alt="One-time $4.99 unlock. No subscription, no ads" data-caption="$4.99 unlocks every pass · forever" loading="lazy" />
-          <img src="/img/Terminal-1.png"   alt="Mt Baker in the phosphor green terminal theme" data-caption="Six collectible terminal themes" loading="lazy" />
-          <img src="/img/Terminal-2.png"   alt="Pass conditions in an alternate terminal theme" data-caption="Phosphor. Amber. Glacial." loading="lazy" />
-          <img src="/img/Terminal-3.png"   alt="Pass conditions in a third terminal theme" data-caption="Skeuomorphic. Paper. Plum." loading="lazy" />
-          <img src="/img/Landing-Page.png" alt="Pass Checker landing page on first launch" data-caption="Built by a mountaineer who drives these roads" loading="lazy" />
-        </div>
-        <div class="gallery-caption" id="gallery-caption">Pass conditions, glanceable</div>
-        <div class="gallery-thumbs" id="gallery-thumbs">
-          <button class="gallery-thumb active" data-index="0" aria-label="Pass conditions"><img src="/img/Hero.png" alt="" /></button>
-          <button class="gallery-thumb"        data-index="1" aria-label="Live cameras"><img src="/img/Camera.png" alt="" /></button>
-          <button class="gallery-thumb"        data-index="2" aria-label="State picker"><img src="/img/States.png" alt="" /></button>
-          <button class="gallery-thumb"        data-index="3" aria-label="Closed pass alert"><img src="/img/Closed.png" alt="" /></button>
-          <button class="gallery-thumb"        data-index="4" aria-label="Pricing"><img src="/img/Paywall.png" alt="" /></button>
-          <button class="gallery-thumb"        data-index="5" aria-label="Phosphor theme"><img src="/img/Terminal-1.png" alt="" /></button>
-          <button class="gallery-thumb"        data-index="6" aria-label="Alternate theme"><img src="/img/Terminal-2.png" alt="" /></button>
-          <button class="gallery-thumb"        data-index="7" aria-label="Third theme"><img src="/img/Terminal-3.png" alt="" /></button>
-          <button class="gallery-thumb"        data-index="8" aria-label="Landing page"><img src="/img/Landing-Page.png" alt="" /></button>
-        </div>
+  <!-- HOME SCREEN WIDGETS -->
+  <section id="widgets">
+    <div class="widgets-inner">
+      <div class="widgets-copy">
+        <div class="section-label">// widgets</div>
+        <h2>The pass camera, on your home screen</h2>
+        <p>Pin your passes and see the live DOT camera, open or closed and the summit temperature without opening the app. On iPhone and Android.</p>
+        <p class="widgets-note">Widgets come with the $4.99 unlock.</p>
+      </div>
+      <div class="widgets-stack">
+        <img src="/img/widget-1.jpg" alt="Home screen widget: Kootenay Pass on BC Highway 3, open, 25 degrees, with the live DriveBC camera" width="799" height="370" loading="lazy" />
+        <img src="/img/widget-2.jpg" alt="Home screen widget: Snoqualmie Pass on I-90, open, 31 degrees, road dry, with the live WSDOT summit camera" width="799" height="370" loading="lazy" />
+        <img src="/img/widget-3.jpg" alt="Home screen widget: Stevens Pass on US 2, open, 31 degrees, road icy, with the live WSDOT summit camera" width="799" height="370" loading="lazy" />
       </div>
     </div>
-    <script>
-      // Featured-phone swap + auto-advance. Tiny, dependency-free, accessible.
-      (function initGallery() {
-        const stage   = document.getElementById('gallery-stage');
-        const thumbs  = document.getElementById('gallery-thumbs');
-        const caption = document.getElementById('gallery-caption');
-        const wrap    = document.getElementById('gallery');
-        if (!stage || !thumbs || !wrap) return;
-        const images  = stage.querySelectorAll('img');
-        const buttons = thumbs.querySelectorAll('.gallery-thumb');
-        let index = 0, timer = null, paused = false;
-        const ROTATE_MS = 5000;
-
-        function show(i) {
-          index = ((i % images.length) + images.length) % images.length;
-          images.forEach((img, j) => img.classList.toggle('active', j === index));
-          buttons.forEach((b, j) => b.classList.toggle('active', j === index));
-          if (caption) caption.textContent = images[index].dataset.caption || '';
-        }
-        function next()  { if (!paused) show(index + 1); }
-        function start() { stop(); timer = setInterval(next, ROTATE_MS); }
-        function stop()  { if (timer) { clearInterval(timer); timer = null; } }
-
-        buttons.forEach(btn => {
-          btn.addEventListener('click', () => {
-            show(parseInt(btn.dataset.index, 10));
-            start(); // reset timer so the next swap is a full 5s away
-          });
-        });
-        wrap.addEventListener('mouseenter', () => { paused = true; });
-        wrap.addEventListener('mouseleave', () => { paused = false; });
-        // Pause when tab hidden; don't burn CPU in background
-        document.addEventListener('visibilitychange', () => {
-          if (document.hidden) stop(); else start();
-        });
-        // Respect reduced motion; don't auto-advance
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        start();
-      })();
-    </script>
   </section>
 
   <!-- FEATURES -->
@@ -822,6 +776,79 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- SCREENSHOTS GALLERY -->
+  <section id="screenshots">
+    <div class="screenshots-inner">
+      <div class="section-label">// see it</div>
+      <h2>Built to be glanced at, not stared at</h2>
+      <p class="screenshots-sub">Every screen is information-first, with a terminal aesthetic that respects your time and your data.</p>
+      <div class="gallery" id="gallery">
+        <!-- Featured "phone": all images stacked, cross-fade between them -->
+        <div class="gallery-stage" id="gallery-stage">
+          <img src="/img/Hero.png"         alt="Snoqualmie Pass OPEN status with summit temperature and weather alerts" data-caption="Pass conditions, glanceable" class="active" />
+          <img src="/img/Camera.png"       alt="Live DOT camera feeds at Tinkham Road and Denny Creek on I-90" data-caption="Live DOT cameras at every pass" loading="lazy" />
+          <img src="/img/States.png"       alt="State picker with Washington marked free, US states and Canadian provinces" data-caption="30 US states · 2 Canadian provinces" loading="lazy" />
+          <img src="/img/Closed.png"       alt="Closed mountain pass with travel restrictions" data-caption="Closures, alerts, restrictions" loading="lazy" />
+          <img src="/img/Terminal-1.png"   alt="Mt Baker in the phosphor green terminal theme" data-caption="Six collectible terminal themes" loading="lazy" />
+          <img src="/img/Terminal-2.png"   alt="Pass conditions in an alternate terminal theme" data-caption="Phosphor. Amber. Glacial." loading="lazy" />
+          <img src="/img/Terminal-3.png"   alt="Pass conditions in a third terminal theme" data-caption="Skeuomorphic. Paper. Plum." loading="lazy" />
+          <img src="/img/Landing-Page.png" alt="Pass Checker landing page on first launch" data-caption="Built by a mountaineer who drives these roads" loading="lazy" />
+        </div>
+        <div class="gallery-caption" id="gallery-caption">Pass conditions, glanceable</div>
+        <div class="gallery-thumbs" id="gallery-thumbs">
+          <button class="gallery-thumb active" data-index="0" aria-label="Pass conditions"><img src="/img/Hero.png" alt="" /></button>
+          <button class="gallery-thumb"        data-index="1" aria-label="Live cameras"><img src="/img/Camera.png" alt="" /></button>
+          <button class="gallery-thumb"        data-index="2" aria-label="State picker"><img src="/img/States.png" alt="" /></button>
+          <button class="gallery-thumb"        data-index="3" aria-label="Closed pass alert"><img src="/img/Closed.png" alt="" /></button>
+          <button class="gallery-thumb"        data-index="4" aria-label="Phosphor theme"><img src="/img/Terminal-1.png" alt="" /></button>
+          <button class="gallery-thumb"        data-index="5" aria-label="Alternate theme"><img src="/img/Terminal-2.png" alt="" /></button>
+          <button class="gallery-thumb"        data-index="6" aria-label="Third theme"><img src="/img/Terminal-3.png" alt="" /></button>
+          <button class="gallery-thumb"        data-index="7" aria-label="Landing page"><img src="/img/Landing-Page.png" alt="" /></button>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Featured-phone swap + auto-advance. Tiny, dependency-free, accessible.
+      (function initGallery() {
+        const stage   = document.getElementById('gallery-stage');
+        const thumbs  = document.getElementById('gallery-thumbs');
+        const caption = document.getElementById('gallery-caption');
+        const wrap    = document.getElementById('gallery');
+        if (!stage || !thumbs || !wrap) return;
+        const images  = stage.querySelectorAll('img');
+        const buttons = thumbs.querySelectorAll('.gallery-thumb');
+        let index = 0, timer = null, paused = false;
+        const ROTATE_MS = 5000;
+
+        function show(i) {
+          index = ((i % images.length) + images.length) % images.length;
+          images.forEach((img, j) => img.classList.toggle('active', j === index));
+          buttons.forEach((b, j) => b.classList.toggle('active', j === index));
+          if (caption) caption.textContent = images[index].dataset.caption || '';
+        }
+        function next()  { if (!paused) show(index + 1); }
+        function start() { stop(); timer = setInterval(next, ROTATE_MS); }
+        function stop()  { if (timer) { clearInterval(timer); timer = null; } }
+
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            show(parseInt(btn.dataset.index, 10));
+            start(); // reset timer so the next swap is a full 5s away
+          });
+        });
+        wrap.addEventListener('mouseenter', () => { paused = true; });
+        wrap.addEventListener('mouseleave', () => { paused = false; });
+        // Pause when tab hidden; don't burn CPU in background
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) stop(); else start();
+        });
+        // Respect reduced motion; don't auto-advance
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        start();
+      })();
+    </script>
   </section>
 
   <!-- DOWNLOAD CTA -->
