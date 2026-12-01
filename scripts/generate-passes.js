@@ -56,6 +56,14 @@ const SEASONAL = {
 };
 const API = 'https://pass-checker-api.onrender.com';
 
+// Display fixes for pass names that are wrong in the shared data. The data
+// name stays the lookup key for the live API (and the app), so only the
+// visible label changes here. Rogers Pass in Montana is on MT 200, not US 12.
+const LABEL_FIX = {
+  'MT/Rogers Pass US 12': 'Rogers Pass MT 200',
+};
+const label = (code, name) => LABEL_FIX[`${code}/${name}`] || name;
+
 // "Snoqualmie Pass I-90" -> "snoqualmie-pass" (route designator stripped)
 function slugify(name) {
   return name
@@ -236,13 +244,19 @@ function widgetScript(regionCode, passName) {
 }
 
 function passPage(region, pass, siblings) {
-  const route = routeOf(pass.name);
-  const shortName = pass.name.replace(route || '', '').trim();
+  const name = label(region.code, pass.name);
+  const route = routeOf(name);
+  const shortName = name.replace(route || '', '').trim();
   const inState = region.country === 'CA' ? region.name : region.name;
   const hasCams = CAM_REGIONS.has(region.code) && !NO_CAM_PASSES.has(`${region.code}/${pass.name}`);
-  const title = hasCams
-    ? `Is ${shortName} Open? Live Conditions & Webcams`
-    : `Is ${shortName} Open? Live ${pass.name} Conditions`;
+  const seasonal = Boolean(SEASONAL[`${region.code}/${pass.name}`]);
+  const title = seasonal
+    ? (hasCams
+      ? `Is ${shortName} Open? Winter Closure, Conditions & Webcams`
+      : `Is ${shortName} Open? Winter Closure Dates & Live Status`)
+    : hasCams
+      ? `Is ${shortName} Open? Live Conditions & Webcams`
+      : `Is ${shortName} Open? Live ${route ? `${route} ` : ''}Road Conditions, ${inState}`;
   let desc = `Live ${shortName} road conditions: current open or closed status${hasCams ? ', webcams' : ''}, summit temperature, and restrictions${route ? ` on ${route}` : ''} in ${inState}. Updated continuously from DOT data.`;
   const url = `${SITE}/passes/${region.code.toLowerCase()}/${slugify(pass.name)}/`;
   const season = SEASONAL[`${region.code}/${pass.name}`];
@@ -270,13 +284,13 @@ function passPage(region, pass, siblings) {
     : `<p class="body-copy"><strong>${shortName}</strong>${route ? ` on <strong>${route}</strong>` : ''} is one of ${region.name}'s key mountain crossings. The live status above comes from official DOT data and refreshes continuously through the day.</p>`;
 
   const sibLinks = siblings
-    .map(s => `<a class="sib" href="/passes/${region.code.toLowerCase()}/${slugify(s.name)}/">${s.name}</a>`)
+    .map(s => `<a class="sib" href="/passes/${region.code.toLowerCase()}/${slugify(s.name)}/">${label(region.code, s.name)}</a>`)
     .join('');
 
   return head(title, desc, url) + `
 <div class="crumb"><a href="/">Pass Checker</a> / <a href="/passes/">Passes</a> / <a href="/passes/${region.code.toLowerCase()}/">${region.name}</a></div>
 <h1>Is ${shortName} open right now?</h1>
-<p class="sub">${pass.name} &middot; ${inState}</p>
+<p class="sub">${name} &middot; ${inState}</p>
 <div class="status-card">
   <div class="status-label">Current status</div>
   <div class="status-word loading" id="live-status">Checking&hellip;</div>
@@ -292,7 +306,8 @@ function passPage(region, pass, siblings) {
 ${corridor}
 ${seasonBlock}
 ${hasCams ? `<h2>${shortName} webcams</h2>
-<p class="body-copy">Live DOT webcams at and around ${shortName} stream in the Pass Checker app, so you can see the road surface for yourself before you commit to the drive. Camera views refresh continuously from official ${inState} DOT feeds.</p>` : ''}
+<p class="body-copy">Live DOT webcams at and around ${shortName} stream in the Pass Checker app, so you can see the road surface for yourself before you commit to the drive. Camera views refresh continuously from official ${inState} DOT feeds.</p>` : `<h2>Is there a ${shortName} webcam?</h2>
+<p class="body-copy">Pass Checker does not have a webcam for ${shortName} yet. The live status, summit temperature and restrictions above are the quickest way to check the road before you go.</p>`}
 <p class="body-copy">Pass Checker checks its own status against official DOT data every hour. See the <a href="/accuracy/">live accuracy report</a>.</p>
 <p class="body-copy">The Pass Checker app adds ${hasCams ? 'live DOT camera feeds, ' : ''}summit temperatures from roadside weather stations, chain law and restriction details, and every other pass in ${region.name}${region.code === 'WA' || region.code === 'BC' ? ' free of charge' : ''}.</p>
 <h2>Other ${region.name} passes</h2>
@@ -308,7 +323,7 @@ ${widgetScript(region.code, pass.name)}
 const LIVE_REGIONS = ['WA', 'BC', 'CO', 'CA', 'UT', 'ID', 'AZ', 'NV', 'AK', 'GA', 'AB', 'VT', 'NH', 'ME', 'OR', 'MT', 'WY'];
 
 function pill(code, p) {
-  return `<a class="pass-pill" href="/passes/${code.toLowerCase()}/${slugify(p.name)}/" data-r="${code}" data-p="${p.name.replace(/"/g, '&quot;')}"><span class="pass-dot"></span><span class="pname">${p.name}</span><span class="pst"></span></a>`;
+  return `<a class="pass-pill" href="/passes/${code.toLowerCase()}/${slugify(p.name)}/" data-r="${code}" data-p="${p.name.replace(/"/g, '&quot;')}"><span class="pass-dot"></span><span class="pname">${label(code, p.name)}</span><span class="pst"></span></a>`;
 }
 
 function liveDotsScript(codes) {
@@ -336,7 +351,7 @@ function liveDotsScript(codes) {
 
 function statePage(region) {
   const title = `${region.name} Mountain Pass Conditions: Live Status`;
-  const desc = `Live open/closed status for all ${region.passes.length} ${region.name} mountain passes: ${region.passes.slice(0, 4).map(p => p.name.replace(routeOf(p.name) || '', '').trim()).join(', ')} and more.`;
+  const desc = `Live open/closed status for all ${region.passes.length} ${region.name} mountain passes: ${region.passes.slice(0, 4).map(p => { const n = label(region.code, p.name); return n.replace(routeOf(n) || '', '').trim(); }).join(', ')} and more.`;
   const url = `${SITE}/passes/${region.code.toLowerCase()}/`;
   const live = LIVE_REGIONS.includes(region.code);
   const free = region.code === 'WA' || region.code === 'BC';
@@ -385,14 +400,14 @@ ${liveDotsScript(LIVE_REGIONS)}
 }
 
 function seasonalPage(regions) {
-  const title = `Mountain Passes That Close for Winter: Typical Closing Dates`;
+  const title = `Winter Pass Closures: Which Mountain Passes Close and When`;
   const desc = `Which mountain passes close for the winter and when: Independence Pass, Trail Ridge Road, Tioga, Sonora, North Cascades, Chinook, McKenzie and more, with live open or closed status.`;
   const rows = [];
   for (const r of regions) {
     for (const p of r.passes) {
       const s = SEASONAL[`${r.code}/${p.name}`];
       if (!s) continue;
-      rows.push(`<h2><a href="/passes/${r.code.toLowerCase()}/${slugify(p.name)}/">${p.name}</a>, ${r.name}</h2>
+      rows.push(`<h2><a href="/passes/${r.code.toLowerCase()}/${slugify(p.name)}/">${label(r.code, p.name)}</a>, ${r.name}</h2>
 <p class="body-copy"><strong>Typically closes:</strong> ${s.closes}<br><strong>Typically reopens:</strong> ${s.reopens}</p>
 <p class="body-copy">${s.note}</p>`);
     }
