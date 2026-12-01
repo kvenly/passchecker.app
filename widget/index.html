@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free Mountain Pass Status Widget for Your Website</title>
-<meta name="description" content="Add a live mountain pass status card to your website for free. Open or closed, chain and traction notes, summit temperature for 125 passes, updated automatically. No ads, no cookies, no sign-up.">
+<meta name="description" content="Add a live mountain pass status card to your website for free, in light, dark or six terminal themes. Open or closed, chain and traction notes, summit temperature for 125 passes, updated automatically. No ads, no cookies, no sign-up.">
 <link rel="canonical" href="https://passchecker.app/widget/">
 <meta property="og:title" content="Free Mountain Pass Status Widget for Your Website">
-<meta property="og:description" content="Add a live mountain pass status card to your website for free. Open or closed, chain and traction notes, summit temperature for 125 passes, updated automatically. No ads, no cookies, no sign-up.">
+<meta property="og:description" content="Add a live mountain pass status card to your website for free, in light, dark or six terminal themes. Open or closed, chain and traction notes, summit temperature for 125 passes, updated automatically. No ads, no cookies, no sign-up.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://passchecker.app/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -118,6 +118,11 @@ document.addEventListener('DOMContentLoaded', function () {
 .wg .opts button.on{color:var(--fg);border-color:var(--green)}
 .preview{border:1px dashed var(--border);border-radius:14px;padding:18px;display:flex;justify-content:center}
 .preview.light{background:#f3f4f6}
+.wg .opts{flex-wrap:wrap}
+.wg .opts.term{margin-top:10px}
+.wg .opts.term button{font-family:var(--mono);display:inline-flex;align-items:center;gap:7px}
+.wg .opts.term i{width:8px;height:8px;display:inline-block}
+.wg .hint{font-size:12px;color:var(--dim);margin-top:8px}
 .preview iframe{width:100%;max-width:420px;height:170px;border:0;display:block}
 .copy{background:var(--green);color:#000;font-weight:800;border:0;margin-top:8px}
 @media (max-width:520px){.wg .row{grid-template-columns:1fr}.preview{padding:10px}}
@@ -132,7 +137,9 @@ document.addEventListener('DOMContentLoaded', function () {
     <div><label for="w-region">State or province</label><select id="w-region"></select></div>
     <div><label for="w-pass">Pass</label><select id="w-pass"></select></div>
   </div>
-  <div><label>Theme</label><div class="opts"><button type="button" data-theme="dark" class="on">Dark</button><button type="button" data-theme="light">Light</button></div></div>
+  <div><label>Theme</label><div class="opts"><button type="button" data-theme="dark" class="on">Dark</button><button type="button" data-theme="light">Light</button></div>
+    <div class="opts term"><button type="button" data-theme="terminal-green"><i style="background:#66FF66;box-shadow:0 0 6px #66FF66"></i>Green</button><button type="button" data-theme="terminal-amber"><i style="background:#FFB000;box-shadow:0 0 6px #FFB000"></i>Amber</button><button type="button" data-theme="terminal-blue"><i style="background:#5BC0EB;box-shadow:0 0 6px #5BC0EB"></i>Blue</button><button type="button" data-theme="terminal-pink"><i style="background:#FF6BA8;box-shadow:0 0 6px #FF6BA8"></i>Pink</button><button type="button" data-theme="terminal-plum"><i style="background:#C97FF0;box-shadow:0 0 6px #C97FF0"></i>Plum</button><button type="button" data-theme="terminal-white"><i style="background:#FFFFFF;box-shadow:0 0 6px #FFFFFF"></i>White</button></div>
+    <p class="hint">The terminal themes come from the Pass Checker app.</p></div>
   <div><label>Preview</label><div class="preview" id="w-preview"><iframe id="w-frame" title="Pass status preview" src="/embed/ak/hatcher-pass/"></iframe></div></div>
   <div><label for="w-code">Embed code</label><textarea id="w-code" readonly></textarea><button type="button" class="copy" id="w-copy">Copy code</button></div>
 </div>
@@ -167,8 +174,9 @@ document.addEventListener('DOMContentLoaded', function () {
   function update() {
     var x = LIST.filter(function (p) { return p.r === reg.value && p.s === ps.value; })[0];
     var path = x.r.toLowerCase() + '/' + x.s + '/';
-    var src = SITE + '/embed/' + path + (theme === 'light' ? '?theme=light' : '');
-    frame.src = '/embed/' + path + (theme === 'light' ? '?theme=light' : '');
+    var q = theme === 'dark' ? '' : '?theme=' + theme;
+    var src = SITE + '/embed/' + path + q;
+    frame.src = '/embed/' + path + q;
     document.getElementById('w-preview').className = 'preview' + (theme === 'light' ? ' light' : '');
     code.value =
       '<iframe src="' + src + '" title="' + esc(x.short) + ' live road status" width="100%" height="170" ' +

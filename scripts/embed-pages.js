@@ -19,6 +19,28 @@ const AGENCY = {
   OR: 'ODOT TripCheck', MT: '511 Montana', WY: 'WYDOT',
 };
 
+// The app's six terminal themes (pass-checker/index.html, :root.terminal*).
+// [bg, phosphor, body text, dim, border, open, restricted, closed, glow rgb]
+const TERMINAL = {
+  'terminal-green': ['#020503', '#66FF66', '#9CFF9C', '#2E8B2E', '#143514', '#6BFF8A', '#FFD23F', '#FF4D6D', '102,255,102'],
+  'terminal-amber': ['#0A0400', '#FFB000', '#FFC966', '#7A4F00', '#3C2710', '#FFC04D', '#FFD23F', '#FF6B3D', '255,176,0'],
+  'terminal-blue': ['#02060A', '#5BC0EB', '#9DD4F0', '#2E5A7A', '#143040', '#6FD4F0', '#FFD96B', '#FF6B7A', '91,192,235'],
+  'terminal-pink': ['#0A0308', '#FF6BA8', '#FFA8C8', '#7A2E50', '#401024', '#FF8FBE', '#FFD8A8', '#FF4D6D', '255,107,168'],
+  'terminal-plum': ['#060208', '#C97FF0', '#DBB0F5', '#5E2E7A', '#2E1240', '#D69EF5', '#FFC56B', '#FF6B96', '201,127,240'],
+  'terminal-white': ['#0A0A0C', '#FFFFFF', '#D1D1D6', '#6E6E73', '#2C2C2E', '#F5F5F7', '#FFD96B', '#FF6B7A', '255,255,255'],
+};
+const TERMINAL_CSS = Object.entries(TERMINAL).map(([k, [bg, fg, body, dim, border, g, y, r, glow]]) =>
+  `html.${k}{--bg:${bg};--fg:${fg};--dim:${body};--faint:${dim};--border:${border};--green:${g};--yellow:${y};--red:${r};--glow:${glow}}`).join('\n') + `
+html.terminal{--sans:var(--mono)}
+html.terminal a.card{position:relative;border-radius:0;font-family:var(--mono);text-shadow:0 0 1px rgba(var(--glow),.45),0 0 8px rgba(var(--glow),.15)}
+html.terminal a.card::before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0,transparent 2px,rgba(0,0,0,.18) 3px,rgba(0,0,0,.18) 3px)}
+html.terminal a.card::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 100% 90% at 50% 50%,transparent 60%,rgba(0,0,0,.5) 100%)}
+html.terminal .status{font-weight:700;letter-spacing:0}
+html.terminal .status::before{content:'> '}
+html.terminal .status.loading::before{content:''}
+html.terminal .live i{border-radius:0}
+html.terminal .foot span:last-child{color:var(--fg)}`;
+
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function embedPage({ SITE, API, code, passName, label, routeOf, slug }) {
@@ -59,8 +81,15 @@ a.card{display:flex;flex-direction:column;gap:8px;height:100%;min-height:150px;p
 .foot span:last-child{color:var(--green);font-weight:700;white-space:nowrap}
 a.card:hover .foot span:last-child{text-decoration:underline}
 @media (max-width:360px){a.card{gap:6px;padding:12px 13px 10px}.status{font-size:28px}.meta{gap:12px}.meta .s{display:none}}
+${TERMINAL_CSS}
 </style>
-<script>if (/[?&]theme=light/.test(location.search)) document.documentElement.className = 'light';</script>
+<script>
+(function () {
+  var t = (location.search.match(/[?&]theme=([a-z-]+)/) || [])[1];
+  if (t === 'light') document.documentElement.className = 'light';
+  else if (${JSON.stringify(Object.keys(TERMINAL))}.indexOf(t) !== -1) document.documentElement.className = 'terminal ' + t;
+})();
+</script>
 </head>
 <body>
 <a class="card" href="${pageUrl}" target="_blank" rel="noopener">
@@ -119,7 +148,7 @@ function widgetPage({ SITE, head, footer, list }) {
   const first = list[0];
   return head(
     'Free Mountain Pass Status Widget for Your Website',
-    'Add a live mountain pass status card to your website for free. Open or closed, chain and traction notes, summit temperature for 125 passes, updated automatically. No ads, no cookies, no sign-up.',
+    'Add a live mountain pass status card to your website for free, in light, dark or six terminal themes. Open or closed, chain and traction notes, summit temperature for 125 passes, updated automatically. No ads, no cookies, no sign-up.',
     `${SITE}/widget/`,
   ) + `
 <style>
@@ -133,6 +162,11 @@ function widgetPage({ SITE, head, footer, list }) {
 .wg .opts button.on{color:var(--fg);border-color:var(--green)}
 .preview{border:1px dashed var(--border);border-radius:14px;padding:18px;display:flex;justify-content:center}
 .preview.light{background:#f3f4f6}
+.wg .opts{flex-wrap:wrap}
+.wg .opts.term{margin-top:10px}
+.wg .opts.term button{font-family:var(--mono);display:inline-flex;align-items:center;gap:7px}
+.wg .opts.term i{width:8px;height:8px;display:inline-block}
+.wg .hint{font-size:12px;color:var(--dim);margin-top:8px}
 .preview iframe{width:100%;max-width:420px;height:170px;border:0;display:block}
 .copy{background:var(--green);color:#000;font-weight:800;border:0;margin-top:8px}
 @media (max-width:520px){.wg .row{grid-template-columns:1fr}.preview{padding:10px}}
@@ -147,7 +181,9 @@ function widgetPage({ SITE, head, footer, list }) {
     <div><label for="w-region">State or province</label><select id="w-region"></select></div>
     <div><label for="w-pass">Pass</label><select id="w-pass"></select></div>
   </div>
-  <div><label>Theme</label><div class="opts"><button type="button" data-theme="dark" class="on">Dark</button><button type="button" data-theme="light">Light</button></div></div>
+  <div><label>Theme</label><div class="opts"><button type="button" data-theme="dark" class="on">Dark</button><button type="button" data-theme="light">Light</button></div>
+    <div class="opts term">${Object.entries(TERMINAL).map(([k, v]) => `<button type="button" data-theme="${k}"><i style="background:${v[1]};box-shadow:0 0 6px ${v[1]}"></i>${k.replace('terminal-', '').replace(/^./, c => c.toUpperCase())}</button>`).join('')}</div>
+    <p class="hint">The terminal themes come from the Pass Checker app.</p></div>
   <div><label>Preview</label><div class="preview" id="w-preview"><iframe id="w-frame" title="Pass status preview" src="/embed/${first.r.toLowerCase()}/${first.s}/"></iframe></div></div>
   <div><label for="w-code">Embed code</label><textarea id="w-code" readonly></textarea><button type="button" class="copy" id="w-copy">Copy code</button></div>
 </div>
@@ -182,8 +218,9 @@ function widgetPage({ SITE, head, footer, list }) {
   function update() {
     var x = LIST.filter(function (p) { return p.r === reg.value && p.s === ps.value; })[0];
     var path = x.r.toLowerCase() + '/' + x.s + '/';
-    var src = SITE + '/embed/' + path + (theme === 'light' ? '?theme=light' : '');
-    frame.src = '/embed/' + path + (theme === 'light' ? '?theme=light' : '');
+    var q = theme === 'dark' ? '' : '?theme=' + theme;
+    var src = SITE + '/embed/' + path + q;
+    frame.src = '/embed/' + path + q;
     document.getElementById('w-preview').className = 'preview' + (theme === 'light' ? ' light' : '');
     code.value =
       '<iframe src="' + src + '" title="' + esc(x.short) + ' live road status" width="100%" height="170" ' +

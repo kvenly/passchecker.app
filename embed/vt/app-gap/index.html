@@ -30,8 +30,29 @@ a.card{display:flex;flex-direction:column;gap:8px;height:100%;min-height:150px;p
 .foot span:last-child{color:var(--green);font-weight:700;white-space:nowrap}
 a.card:hover .foot span:last-child{text-decoration:underline}
 @media (max-width:360px){a.card{gap:6px;padding:12px 13px 10px}.status{font-size:28px}.meta{gap:12px}.meta .s{display:none}}
+html.terminal-green{--bg:#020503;--fg:#66FF66;--dim:#9CFF9C;--faint:#2E8B2E;--border:#143514;--green:#6BFF8A;--yellow:#FFD23F;--red:#FF4D6D;--glow:102,255,102}
+html.terminal-amber{--bg:#0A0400;--fg:#FFB000;--dim:#FFC966;--faint:#7A4F00;--border:#3C2710;--green:#FFC04D;--yellow:#FFD23F;--red:#FF6B3D;--glow:255,176,0}
+html.terminal-blue{--bg:#02060A;--fg:#5BC0EB;--dim:#9DD4F0;--faint:#2E5A7A;--border:#143040;--green:#6FD4F0;--yellow:#FFD96B;--red:#FF6B7A;--glow:91,192,235}
+html.terminal-pink{--bg:#0A0308;--fg:#FF6BA8;--dim:#FFA8C8;--faint:#7A2E50;--border:#401024;--green:#FF8FBE;--yellow:#FFD8A8;--red:#FF4D6D;--glow:255,107,168}
+html.terminal-plum{--bg:#060208;--fg:#C97FF0;--dim:#DBB0F5;--faint:#5E2E7A;--border:#2E1240;--green:#D69EF5;--yellow:#FFC56B;--red:#FF6B96;--glow:201,127,240}
+html.terminal-white{--bg:#0A0A0C;--fg:#FFFFFF;--dim:#D1D1D6;--faint:#6E6E73;--border:#2C2C2E;--green:#F5F5F7;--yellow:#FFD96B;--red:#FF6B7A;--glow:255,255,255}
+html.terminal{--sans:var(--mono)}
+html.terminal a.card{position:relative;border-radius:0;font-family:var(--mono);text-shadow:0 0 1px rgba(var(--glow),.45),0 0 8px rgba(var(--glow),.15)}
+html.terminal a.card::before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0,transparent 2px,rgba(0,0,0,.18) 3px,rgba(0,0,0,.18) 3px)}
+html.terminal a.card::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 100% 90% at 50% 50%,transparent 60%,rgba(0,0,0,.5) 100%)}
+html.terminal .status{font-weight:700;letter-spacing:0}
+html.terminal .status::before{content:'> '}
+html.terminal .status.loading::before{content:''}
+html.terminal .live i{border-radius:0}
+html.terminal .foot span:last-child{color:var(--fg)}
 </style>
-<script>if (/[?&]theme=light/.test(location.search)) document.documentElement.className = 'light';</script>
+<script>
+(function () {
+  var t = (location.search.match(/[?&]theme=([a-z-]+)/) || [])[1];
+  if (t === 'light') document.documentElement.className = 'light';
+  else if (["terminal-green","terminal-amber","terminal-blue","terminal-pink","terminal-plum","terminal-white"].indexOf(t) !== -1) document.documentElement.className = 'terminal ' + t;
+})();
+</script>
 </head>
 <body>
 <a class="card" href="https://passchecker.app/passes/vt/app-gap/?utm_source=embed&utm_medium=widget" target="_blank" rel="noopener">
