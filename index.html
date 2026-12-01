@@ -50,6 +50,8 @@
     .nav-right a:hover { color: var(--fg); }
     .nav-dl { background: var(--green2); color: #fff !important; padding: 7px 16px; border-radius: 8px; font-weight: 600; font-size: 13px !important; transition: background 0.2s !important; }
     .nav-dl:hover { background: #15803d !important; }
+    .nav-logo, .nav-right a { white-space: nowrap; }
+    @media (max-width: 860px) { .nav-right { gap: 18px; } .nav-right a[href="#screenshots"], .nav-right a[href="#passes"] { display: none; } }
     @media (max-width: 640px) { .nav-right a:not(.nav-dl):not([href="/passes/"]) { display: none; } .nav-logo { white-space: nowrap; } }
 
     /* ── HERO ── */
