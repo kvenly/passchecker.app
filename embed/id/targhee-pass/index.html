@@ -45,11 +45,24 @@ html.terminal .status::before{content:'> '}
 html.terminal .status.loading::before{content:''}
 html.terminal .live i{border-radius:0}
 html.terminal .foot span:last-child{color:var(--fg)}
+
+html.plain{--bg:#ffffff;--fg:#111827;--dim:#4b5563;--faint:#6b7280;--border:#e5e7eb;--green:#15803d;--yellow:#a16207;--red:#b91c1c}
+html.plain-dark{--bg:#15171b;--fg:#f3f4f6;--dim:#a1a1aa;--faint:#8b8b93;--border:#2c3038;--green:#4ade80;--yellow:#facc15;--red:#f87171}
+html.plain a.card{border-radius:8px;gap:6px}
+html.plain .top{font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none}
+html.plain .name b{font-weight:600}
+html.plain .live{font-size:12px}
+html.plain .status{font-size:26px;font-weight:800;letter-spacing:-.01em}
+html.plain .status.loading{font-size:16px}
+html.plain .live.on i{animation:none}
+html.plain .foot{font-family:var(--sans);font-size:11px;letter-spacing:0;text-transform:none}
+html.plain .foot span:last-child{color:var(--faint);font-weight:500}
 </style>
 <script>
 (function () {
   var t = (location.search.match(/[?&]theme=([a-z-]+)/) || [])[1];
   if (t === 'light') document.documentElement.className = 'light';
+  else if (t === 'plain' || t === 'plain-dark') document.documentElement.className = t === 'plain' ? 'plain' : 'plain plain-dark';
   else if (["terminal-green","terminal-amber","terminal-blue","terminal-pink","terminal-plum","terminal-white"].indexOf(t) !== -1) document.documentElement.className = 'terminal ' + t;
 })();
 </script>

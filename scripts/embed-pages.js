@@ -41,6 +41,21 @@ html.terminal .status.loading::before{content:''}
 html.terminal .live i{border-radius:0}
 html.terminal .foot span:last-child{color:var(--fg)}`;
 
+// Plain: the default style in the builder. Neutral enough to sit on any site:
+// system font, grey text, color only on the status word.
+const PLAIN_CSS = `
+html.plain{--bg:#ffffff;--fg:#111827;--dim:#4b5563;--faint:#6b7280;--border:#e5e7eb;--green:#15803d;--yellow:#a16207;--red:#b91c1c}
+html.plain-dark{--bg:#15171b;--fg:#f3f4f6;--dim:#a1a1aa;--faint:#8b8b93;--border:#2c3038;--green:#4ade80;--yellow:#facc15;--red:#f87171}
+html.plain a.card{border-radius:8px;gap:6px}
+html.plain .top{font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none}
+html.plain .name b{font-weight:600}
+html.plain .live{font-size:12px}
+html.plain .status{font-size:26px;font-weight:800;letter-spacing:-.01em}
+html.plain .status.loading{font-size:16px}
+html.plain .live.on i{animation:none}
+html.plain .foot{font-family:var(--sans);font-size:11px;letter-spacing:0;text-transform:none}
+html.plain .foot span:last-child{color:var(--faint);font-weight:500}`;
+
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function embedPage({ SITE, API, code, passName, label, routeOf, slug }) {
@@ -82,11 +97,13 @@ a.card{display:flex;flex-direction:column;gap:8px;height:100%;min-height:150px;p
 a.card:hover .foot span:last-child{text-decoration:underline}
 @media (max-width:360px){a.card{gap:6px;padding:12px 13px 10px}.status{font-size:28px}.meta{gap:12px}.meta .s{display:none}}
 ${TERMINAL_CSS}
+${PLAIN_CSS}
 </style>
 <script>
 (function () {
   var t = (location.search.match(/[?&]theme=([a-z-]+)/) || [])[1];
   if (t === 'light') document.documentElement.className = 'light';
+  else if (t === 'plain' || t === 'plain-dark') document.documentElement.className = t === 'plain' ? 'plain' : 'plain plain-dark';
   else if (${JSON.stringify(Object.keys(TERMINAL))}.indexOf(t) !== -1) document.documentElement.className = 'terminal ' + t;
 })();
 </script>
@@ -148,7 +165,7 @@ function widgetPage({ SITE, head, footer, list }) {
   const first = list[0];
   return head(
     'Free Mountain Pass Status Widget for Your Website',
-    'Add a live mountain pass status card to your website for free, in light, dark or six terminal themes. Open or closed, chain and traction notes, summit temperature for 125 passes, updated automatically. No ads, no cookies, no sign-up.',
+    'Add a live mountain pass status card to your website for free, in a plain style that fits any site, or the Pass Checker and terminal looks. Open or closed, chain and traction notes, summit temperature for 125 passes, updated automatically. No ads, no cookies, no sign-up.',
     `${SITE}/widget/`,
   ) + `
 <style>
@@ -163,7 +180,8 @@ function widgetPage({ SITE, head, footer, list }) {
 .preview{border:1px dashed var(--border);border-radius:14px;padding:18px;display:flex;justify-content:center}
 .preview.light{background:#f3f4f6}
 .wg .opts{flex-wrap:wrap}
-.wg .opts.term{margin-top:10px}
+.wg .opts.term,.wg .opts.more{margin-top:10px}
+.wg .hint + .opts.more{margin-top:8px}
 .wg .opts.term button{font-family:var(--mono);display:inline-flex;align-items:center;gap:7px}
 .wg .opts.term i{width:8px;height:8px;display:inline-block}
 .wg .hint{font-size:12px;color:var(--dim);margin-top:8px}
@@ -181,10 +199,12 @@ function widgetPage({ SITE, head, footer, list }) {
     <div><label for="w-region">State or province</label><select id="w-region"></select></div>
     <div><label for="w-pass">Pass</label><select id="w-pass"></select></div>
   </div>
-  <div><label>Theme</label><div class="opts"><button type="button" data-theme="dark" class="on">Dark</button><button type="button" data-theme="light">Light</button></div>
+  <div><label>Style</label><div class="opts"><button type="button" data-theme="plain" class="on">Plain</button><button type="button" data-theme="plain-dark">Plain dark</button></div>
+    <p class="hint">Plain fits most websites. Want more character? Try the Pass Checker looks:</p>
+    <div class="opts more"><button type="button" data-theme="dark">Pass Checker dark</button><button type="button" data-theme="light">Pass Checker light</button></div>
     <div class="opts term">${Object.entries(TERMINAL).map(([k, v]) => `<button type="button" data-theme="${k}"><i style="background:${v[1]};box-shadow:0 0 6px ${v[1]}"></i>${k.replace('terminal-', '').replace(/^./, c => c.toUpperCase())}</button>`).join('')}</div>
     <p class="hint">The terminal themes come from the Pass Checker app.</p></div>
-  <div><label>Preview</label><div class="preview" id="w-preview"><iframe id="w-frame" title="Pass status preview" src="/embed/${first.r.toLowerCase()}/${first.s}/"></iframe></div></div>
+  <div><label>Preview</label><div class="preview light" id="w-preview"><iframe id="w-frame" title="Pass status preview" src="/embed/${first.r.toLowerCase()}/${first.s}/?theme=plain"></iframe></div></div>
   <div><label for="w-code">Embed code</label><textarea id="w-code" readonly></textarea><button type="button" class="copy" id="w-copy">Copy code</button></div>
 </div>
 
@@ -200,7 +220,7 @@ function widgetPage({ SITE, head, footer, list }) {
   var SITE = ${JSON.stringify(SITE)};
   var reg = document.getElementById('w-region'), ps = document.getElementById('w-pass');
   var frame = document.getElementById('w-frame'), code = document.getElementById('w-code');
-  var theme = 'dark';
+  var theme = 'plain';
   var regions = [];
   LIST.forEach(function (x) { if (regions.indexOf(x.r) === -1) regions.push(x.r); });
   regions.forEach(function (r) {
@@ -221,7 +241,7 @@ function widgetPage({ SITE, head, footer, list }) {
     var q = theme === 'dark' ? '' : '?theme=' + theme;
     var src = SITE + '/embed/' + path + q;
     frame.src = '/embed/' + path + q;
-    document.getElementById('w-preview').className = 'preview' + (theme === 'light' ? ' light' : '');
+    document.getElementById('w-preview').className = 'preview' + (theme === 'light' || theme === 'plain' ? ' light' : '');
     code.value =
       '<iframe src="' + src + '" title="' + esc(x.short) + ' live road status" width="100%" height="170" ' +
       'style="border:0;max-width:420px;display:block" loading="lazy"></iframe>\\n' +
