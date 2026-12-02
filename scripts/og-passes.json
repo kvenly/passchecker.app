@@ -1,0 +1,1386 @@
+[
+ {
+  "file": "img/og/wa/north-cascades.png",
+  "region": "Washington",
+  "route": "SR 20",
+  "short": "North Cascades",
+  "cams": true,
+  "seasonal": true
+ },
+ {
+  "file": "img/og/wa/stevens-pass.png",
+  "region": "Washington",
+  "route": "US 2",
+  "short": "Stevens Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/wa/white-pass.png",
+  "region": "Washington",
+  "route": "US 12",
+  "short": "White Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/wa/mt-baker.png",
+  "region": "Washington",
+  "route": "SR 542",
+  "short": "Mt Baker",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/wa/snoqualmie-pass.png",
+  "region": "Washington",
+  "route": "I-90",
+  "short": "Snoqualmie Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/wa/loup-loup.png",
+  "region": "Washington",
+  "route": "SR 20",
+  "short": "Loup Loup",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/wa/sherman-pass.png",
+  "region": "Washington",
+  "route": "SR 20",
+  "short": "Sherman Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/wa/blewett-pass.png",
+  "region": "Washington",
+  "route": "US 97",
+  "short": "Blewett Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/wa/cayuse-pass.png",
+  "region": "Washington",
+  "route": "SR 410",
+  "short": "Cayuse Pass",
+  "cams": false,
+  "seasonal": true
+ },
+ {
+  "file": "img/og/wa/chinook-pass.png",
+  "region": "Washington",
+  "route": "SR 410",
+  "short": "Chinook Pass",
+  "cams": false,
+  "seasonal": true
+ },
+ {
+  "file": "img/og/wa/manastash-ridge.png",
+  "region": "Washington",
+  "route": "US 97",
+  "short": "Manastash Ridge",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/wa/tiger-mountain.png",
+  "region": "Washington",
+  "route": "SR 18",
+  "short": "Tiger Mountain",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/wa/satus-pass.png",
+  "region": "Washington",
+  "route": "US 97",
+  "short": "Satus Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/wa/disautel-pass.png",
+  "region": "Washington",
+  "route": "SR 155",
+  "short": "Disautel Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/wa/wauconda-pass.png",
+  "region": "Washington",
+  "route": "SR 20",
+  "short": "Wauconda Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/wa/crystal-to-greenwater.png",
+  "region": "Washington",
+  "route": "SR 410",
+  "short": "Crystal to Greenwater",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/or/santiam-pass.png",
+  "region": "Oregon",
+  "route": "US 20",
+  "short": "Santiam Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/or/mckenzie-pass.png",
+  "region": "Oregon",
+  "route": "OR 242",
+  "short": "McKenzie Pass",
+  "cams": false,
+  "seasonal": true
+ },
+ {
+  "file": "img/og/or/willamette-pass.png",
+  "region": "Oregon",
+  "route": "OR 58",
+  "short": "Willamette Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/or/deadman-pass.png",
+  "region": "Oregon",
+  "route": "I-84",
+  "short": "Deadman Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/or/siskiyou-summit.png",
+  "region": "Oregon",
+  "route": "I-5",
+  "short": "Siskiyou Summit",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/or/government-camp.png",
+  "region": "Oregon",
+  "route": "US 26",
+  "short": "Government Camp",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/or/bennett-pass.png",
+  "region": "Oregon",
+  "route": "OR 35",
+  "short": "Bennett Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ca/donner-pass.png",
+  "region": "California",
+  "route": "I-80",
+  "short": "Donner Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ca/tioga-pass.png",
+  "region": "California",
+  "route": "CA 120",
+  "short": "Tioga Pass",
+  "cams": false,
+  "seasonal": true
+ },
+ {
+  "file": "img/og/ca/echo-summit.png",
+  "region": "California",
+  "route": "US 50",
+  "short": "Echo Summit",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ca/monitor-pass.png",
+  "region": "California",
+  "route": "CA 89",
+  "short": "Monitor Pass",
+  "cams": false,
+  "seasonal": true
+ },
+ {
+  "file": "img/og/ca/sonora-pass.png",
+  "region": "California",
+  "route": "CA 108",
+  "short": "Sonora Pass",
+  "cams": false,
+  "seasonal": true
+ },
+ {
+  "file": "img/og/ca/tejon-pass.png",
+  "region": "California",
+  "route": "I-5",
+  "short": "Tejon Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ca/cajon-pass.png",
+  "region": "California",
+  "route": "I-15",
+  "short": "Cajon Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ca/carson-pass.png",
+  "region": "California",
+  "route": "CA 88",
+  "short": "Carson Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ca/ebbetts-pass.png",
+  "region": "California",
+  "route": "CA 4",
+  "short": "Ebbetts Pass",
+  "cams": true,
+  "seasonal": true
+ },
+ {
+  "file": "img/og/ca/luther-pass.png",
+  "region": "California",
+  "route": "CA 89",
+  "short": "Luther Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/co/vail-pass.png",
+  "region": "Colorado",
+  "route": "I-70",
+  "short": "Vail Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/co/loveland-pass.png",
+  "region": "Colorado",
+  "route": "US 6",
+  "short": "Loveland Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/co/eisenhower-tunnel.png",
+  "region": "Colorado",
+  "route": "I-70",
+  "short": "Eisenhower Tunnel",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/co/berthoud-pass.png",
+  "region": "Colorado",
+  "route": "US 40",
+  "short": "Berthoud Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/co/wolf-creek-pass.png",
+  "region": "Colorado",
+  "route": "US 160",
+  "short": "Wolf Creek Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/co/monarch-pass.png",
+  "region": "Colorado",
+  "route": "US 50",
+  "short": "Monarch Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/co/independence-pass.png",
+  "region": "Colorado",
+  "route": "CO 82",
+  "short": "Independence Pass",
+  "cams": true,
+  "seasonal": true
+ },
+ {
+  "file": "img/og/co/rabbit-ears-pass.png",
+  "region": "Colorado",
+  "route": "US 40",
+  "short": "Rabbit Ears Pass",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/co/red-mountain-pass.png",
+  "region": "Colorado",
+  "route": "US 550",
+  "short": "Red Mountain Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/co/molas-pass.png",
+  "region": "Colorado",
+  "route": "US 550",
+  "short": "Molas Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/co/coal-bank-pass.png",
+  "region": "Colorado",
+  "route": "US 550",
+  "short": "Coal Bank Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/co/hoosier-pass.png",
+  "region": "Colorado",
+  "route": "CO 9",
+  "short": "Hoosier Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/co/fremont-pass.png",
+  "region": "Colorado",
+  "route": "CO 91",
+  "short": "Fremont Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/co/cameron-pass.png",
+  "region": "Colorado",
+  "route": "CO 14",
+  "short": "Cameron Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/co/la-veta-pass.png",
+  "region": "Colorado",
+  "route": "US 160",
+  "short": "La Veta Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/co/tennessee-pass.png",
+  "region": "Colorado",
+  "route": "US 24",
+  "short": "Tennessee Pass",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/co/lizard-head-pass.png",
+  "region": "Colorado",
+  "route": "CO 145",
+  "short": "Lizard Head Pass",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/co/mcclure-pass.png",
+  "region": "Colorado",
+  "route": "CO 133",
+  "short": "McClure Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/co/trail-ridge-road.png",
+  "region": "Colorado",
+  "route": "US 34",
+  "short": "Trail Ridge Road",
+  "cams": false,
+  "seasonal": true
+ },
+ {
+  "file": "img/og/nv/spooner-summit.png",
+  "region": "Nevada",
+  "route": "US 50",
+  "short": "Spooner Summit",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/nv/mount-rose-summit.png",
+  "region": "Nevada",
+  "route": "NV 431",
+  "short": "Mount Rose Summit",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/nv/kingsbury-grade.png",
+  "region": "Nevada",
+  "route": "NV 207",
+  "short": "Kingsbury Grade",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/id/fourth-of-july-pass.png",
+  "region": "Idaho",
+  "route": "I-90",
+  "short": "Fourth of July Pass",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/id/galena-summit.png",
+  "region": "Idaho",
+  "route": "ID 75",
+  "short": "Galena Summit",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/id/lolo-pass.png",
+  "region": "Idaho",
+  "route": "US 12",
+  "short": "Lolo Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/id/lost-trail-pass.png",
+  "region": "Idaho",
+  "route": "US 93",
+  "short": "Lost Trail Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/id/monida-pass.png",
+  "region": "Idaho",
+  "route": "I-15",
+  "short": "Monida Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/id/white-bird-hill.png",
+  "region": "Idaho",
+  "route": "US 95",
+  "short": "White Bird Hill",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/id/targhee-pass.png",
+  "region": "Idaho",
+  "route": "US 20",
+  "short": "Targhee Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/id/banner-summit.png",
+  "region": "Idaho",
+  "route": "ID 21",
+  "short": "Banner Summit",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/mt/marias-pass.png",
+  "region": "Montana",
+  "route": "US 2",
+  "short": "Marias Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/mt/rogers-pass.png",
+  "region": "Montana",
+  "route": "MT 200",
+  "short": "Rogers Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/mt/macdonald-pass.png",
+  "region": "Montana",
+  "route": "US 12",
+  "short": "MacDonald Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/mt/lookout-pass.png",
+  "region": "Montana",
+  "route": "I-90",
+  "short": "Lookout Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/mt/bozeman-pass.png",
+  "region": "Montana",
+  "route": "I-90",
+  "short": "Bozeman Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/mt/homestake-pass.png",
+  "region": "Montana",
+  "route": "I-90",
+  "short": "Homestake Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/wy/togwotee-pass.png",
+  "region": "Wyoming",
+  "route": "US 26",
+  "short": "Togwotee Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/wy/teton-pass.png",
+  "region": "Wyoming",
+  "route": "WY 22",
+  "short": "Teton Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/wy/south-pass.png",
+  "region": "Wyoming",
+  "route": "WY 28",
+  "short": "South Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/wy/powder-river-pass.png",
+  "region": "Wyoming",
+  "route": "US 16",
+  "short": "Powder River Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/wy/sherman-summit.png",
+  "region": "Wyoming",
+  "route": "I-80",
+  "short": "Sherman Summit",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ut/parleys-canyon.png",
+  "region": "Utah",
+  "route": "I-80",
+  "short": "Parleys Canyon",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ut/little-cottonwood-canyon.png",
+  "region": "Utah",
+  "route": "UT 210",
+  "short": "Little Cottonwood Canyon",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ut/big-cottonwood-canyon.png",
+  "region": "Utah",
+  "route": "UT 190",
+  "short": "Big Cottonwood Canyon",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ut/soldier-summit.png",
+  "region": "Utah",
+  "route": "US 6",
+  "short": "Soldier Summit",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ut/sardine-summit.png",
+  "region": "Utah",
+  "route": "US 89",
+  "short": "Sardine Summit",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ut/bear-lake-summit.png",
+  "region": "Utah",
+  "route": "US 89",
+  "short": "Bear Lake Summit",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ut/daniels-summit.png",
+  "region": "Utah",
+  "route": "US 40",
+  "short": "Daniels Summit",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ut/provo-canyon.png",
+  "region": "Utah",
+  "route": "US 189",
+  "short": "Provo Canyon",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ut/bald-mountain-pass.png",
+  "region": "Utah",
+  "route": "UT 150",
+  "short": "Bald Mountain Pass",
+  "cams": true,
+  "seasonal": true
+ },
+ {
+  "file": "img/og/ut/monte-cristo-summit.png",
+  "region": "Utah",
+  "route": "UT 39",
+  "short": "Monte Cristo Summit",
+  "cams": true,
+  "seasonal": true
+ },
+ {
+  "file": "img/og/az/mingus-mountain.png",
+  "region": "Arizona",
+  "route": "AZ 89A",
+  "short": "Mingus Mountain",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/az/oak-creek-canyon.png",
+  "region": "Arizona",
+  "route": "US 89A",
+  "short": "Oak Creek Canyon",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/az/sitgreaves-pass.png",
+  "region": "Arizona",
+  "route": "AZ 66",
+  "short": "Sitgreaves Pass",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/az/arizona-divide.png",
+  "region": "Arizona",
+  "route": "I-40",
+  "short": "Arizona Divide",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/az/salt-river-canyon.png",
+  "region": "Arizona",
+  "route": "US 60",
+  "short": "Salt River Canyon",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/nm/raton-pass.png",
+  "region": "New Mexico",
+  "route": "I-25",
+  "short": "Raton Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/nm/glorieta-pass.png",
+  "region": "New Mexico",
+  "route": "I-25",
+  "short": "Glorieta Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/nm/tijeras-pass.png",
+  "region": "New Mexico",
+  "route": "I-40",
+  "short": "Tijeras Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ak/thompson-pass.png",
+  "region": "Alaska",
+  "route": "Richardson Hwy",
+  "short": "Thompson Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ak/hatcher-pass.png",
+  "region": "Alaska",
+  "route": "AK 1",
+  "short": "Hatcher Pass",
+  "cams": true,
+  "seasonal": true
+ },
+ {
+  "file": "img/og/ak/isabel-pass.png",
+  "region": "Alaska",
+  "route": "Richardson Hwy",
+  "short": "Isabel Pass",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ak/white-pass.png",
+  "region": "Alaska",
+  "route": "South Klondike Hwy",
+  "short": "White Pass",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/hi/mauna-kea-access-road.png",
+  "region": "Hawaii",
+  "route": "HI 200",
+  "short": "Mauna Kea Access Road",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/hi/saddle-road.png",
+  "region": "Hawaii",
+  "route": "HI 200",
+  "short": "Saddle Road",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/vt/smugglers-notch.png",
+  "region": "Vermont",
+  "route": "VT 108",
+  "short": "Smugglers Notch",
+  "cams": false,
+  "seasonal": true
+ },
+ {
+  "file": "img/og/vt/app-gap.png",
+  "region": "Vermont",
+  "route": "VT 17",
+  "short": "App Gap",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/vt/brandon-gap.png",
+  "region": "Vermont",
+  "route": "VT 73",
+  "short": "Brandon Gap",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/vt/middlebury-gap.png",
+  "region": "Vermont",
+  "route": "VT 125",
+  "short": "Middlebury Gap",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/vt/hazens-notch.png",
+  "region": "Vermont",
+  "route": "VT 58",
+  "short": "Hazens Notch",
+  "cams": false,
+  "seasonal": true
+ },
+ {
+  "file": "img/og/nh/crawford-notch.png",
+  "region": "New Hampshire",
+  "route": "US 302",
+  "short": "Crawford Notch",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/nh/franconia-notch.png",
+  "region": "New Hampshire",
+  "route": "I-93",
+  "short": "Franconia Notch",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/nh/pinkham-notch.png",
+  "region": "New Hampshire",
+  "route": "NH 16",
+  "short": "Pinkham Notch",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/nh/kancamagus-pass.png",
+  "region": "New Hampshire",
+  "route": "NH 112",
+  "short": "Kancamagus Pass",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/nh/dixville-notch.png",
+  "region": "New Hampshire",
+  "route": "NH 26",
+  "short": "Dixville Notch",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/me/height-of-land.png",
+  "region": "Maine",
+  "route": "ME 17",
+  "short": "Height of Land",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/me/grafton-notch.png",
+  "region": "Maine",
+  "route": "ME 26",
+  "short": "Grafton Notch",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/me/evans-notch.png",
+  "region": "Maine",
+  "route": "ME 113",
+  "short": "Evans Notch",
+  "cams": false,
+  "seasonal": true
+ },
+ {
+  "file": "img/og/me/carrabassett-valley.png",
+  "region": "Maine",
+  "route": "ME 27",
+  "short": "Carrabassett Valley",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/nc/beech-mountain.png",
+  "region": "North Carolina",
+  "route": "NC 184",
+  "short": "Beech Mountain",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/nc/wayah-gap.png",
+  "region": "North Carolina",
+  "route": "US 64",
+  "short": "Wayah Gap",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/nc/sams-gap.png",
+  "region": "North Carolina",
+  "route": "I-26",
+  "short": "Sams Gap",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/nc/soco-gap.png",
+  "region": "North Carolina",
+  "route": "US 19",
+  "short": "Soco Gap",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/nc/hickory-nut-gap.png",
+  "region": "North Carolina",
+  "route": "US 74A",
+  "short": "Hickory Nut Gap",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/tn/newfound-gap.png",
+  "region": "Tennessee",
+  "route": "US 441",
+  "short": "Newfound Gap",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/tn/roan-mountain.png",
+  "region": "Tennessee",
+  "route": "TN 143",
+  "short": "Roan Mountain",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/tn/cherohala-skyway.png",
+  "region": "Tennessee",
+  "route": "TN 165",
+  "short": "Cherohala Skyway",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/tn/iron-mountain-gap.png",
+  "region": "Tennessee",
+  "route": "US 19E",
+  "short": "Iron Mountain Gap",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/tn/cumberland-gap.png",
+  "region": "Tennessee",
+  "route": "US 25E",
+  "short": "Cumberland Gap",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/va/afton-mountain.png",
+  "region": "Virginia",
+  "route": "I-64",
+  "short": "Afton Mountain",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/va/fancy-gap.png",
+  "region": "Virginia",
+  "route": "I-77",
+  "short": "Fancy Gap",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/va/big-walker-mountain.png",
+  "region": "Virginia",
+  "route": "I-77",
+  "short": "Big Walker Mountain",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/va/goshen-pass.png",
+  "region": "Virginia",
+  "route": "VA 39",
+  "short": "Goshen Pass",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/wv/allegheny-front.png",
+  "region": "West Virginia",
+  "route": "US 33",
+  "short": "Allegheny Front",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/wv/cheat-mountain.png",
+  "region": "West Virginia",
+  "route": "US 250",
+  "short": "Cheat Mountain",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/wv/spruce-mountain.png",
+  "region": "West Virginia",
+  "route": "WV 28",
+  "short": "Spruce Mountain",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/wv/canaan-valley-pass.png",
+  "region": "West Virginia",
+  "route": "WV 32",
+  "short": "Canaan Valley Pass",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/wv/sandstone-mountain.png",
+  "region": "West Virginia",
+  "route": "I-64",
+  "short": "Sandstone Mountain",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/pa/allegheny-mountain.png",
+  "region": "Pennsylvania",
+  "route": "I-76",
+  "short": "Allegheny Mountain",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/pa/tuscarora-summit.png",
+  "region": "Pennsylvania",
+  "route": "I-76",
+  "short": "Tuscarora Summit",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/pa/laurel-hill.png",
+  "region": "Pennsylvania",
+  "route": "US 30",
+  "short": "Laurel Hill",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/pa/blue-mountain.png",
+  "region": "Pennsylvania",
+  "route": "I-78",
+  "short": "Blue Mountain",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/pa/kittatinny-mountain.png",
+  "region": "Pennsylvania",
+  "route": "I-80",
+  "short": "Kittatinny Mountain",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ma/mohawk-trail-hairpin.png",
+  "region": "Massachusetts",
+  "route": "MA 2",
+  "short": "Mohawk Trail Hairpin",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ma/whitcomb-summit.png",
+  "region": "Massachusetts",
+  "route": "MA 2",
+  "short": "Whitcomb Summit",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ma/jacobs-ladder.png",
+  "region": "Massachusetts",
+  "route": "US 20",
+  "short": "Jacobs Ladder",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ga/unicoi-gap.png",
+  "region": "Georgia",
+  "route": "GA 75",
+  "short": "Unicoi Gap",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ga/neels-gap.png",
+  "region": "Georgia",
+  "route": "US 19",
+  "short": "Neels Gap",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ga/hogpen-gap.png",
+  "region": "Georgia",
+  "route": "GA 348",
+  "short": "Hogpen Gap",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/sd/iron-mountain-road.png",
+  "region": "South Dakota",
+  "route": "US 16A",
+  "short": "Iron Mountain Road",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/sd/spearfish-canyon.png",
+  "region": "South Dakota",
+  "route": "US 14A",
+  "short": "Spearfish Canyon",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/sd/needles-highway.png",
+  "region": "South Dakota",
+  "route": "SD 87",
+  "short": "Needles Highway",
+  "cams": false,
+  "seasonal": true
+ },
+ {
+  "file": "img/og/ky/pine-mountain.png",
+  "region": "Kentucky",
+  "route": "US 119",
+  "short": "Pine Mountain",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ky/pound-gap.png",
+  "region": "Kentucky",
+  "route": "US 23",
+  "short": "Pound Gap",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/md/sideling-hill.png",
+  "region": "Maryland",
+  "route": "I-68",
+  "short": "Sideling Hill",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/md/big-savage-mountain.png",
+  "region": "Maryland",
+  "route": "I-68",
+  "short": "Big Savage Mountain",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/md/polish-mountain.png",
+  "region": "Maryland",
+  "route": "I-68",
+  "short": "Polish Mountain",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ok/winding-stair-mountain.png",
+  "region": "Oklahoma",
+  "route": "OK 1",
+  "short": "Winding Stair Mountain",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ar/rich-mountain.png",
+  "region": "Arkansas",
+  "route": "AR 88",
+  "short": "Rich Mountain",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ar/mount-magazine.png",
+  "region": "Arkansas",
+  "route": "AR 309",
+  "short": "Mount Magazine",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ar/pig-trail.png",
+  "region": "Arkansas",
+  "route": "AR 23",
+  "short": "Pig Trail",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/tx/guadalupe-pass.png",
+  "region": "Texas",
+  "route": "US 62",
+  "short": "Guadalupe Pass",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/tx/davis-mountains.png",
+  "region": "Texas",
+  "route": "TX 118",
+  "short": "Davis Mountains",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/tx/wild-rose-pass.png",
+  "region": "Texas",
+  "route": "TX 17",
+  "short": "Wild Rose Pass",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/sc/caesars-head.png",
+  "region": "South Carolina",
+  "route": "US 276",
+  "short": "Caesars Head",
+  "cams": false,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/bc/coquihalla-summit.png",
+  "region": "British Columbia",
+  "route": "Hwy 5",
+  "short": "Coquihalla Summit",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/bc/allison-pass.png",
+  "region": "British Columbia",
+  "route": "Hwy 3",
+  "short": "Allison Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/bc/kootenay-pass.png",
+  "region": "British Columbia",
+  "route": "Hwy 3",
+  "short": "Kootenay Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/bc/rogers-pass.png",
+  "region": "British Columbia",
+  "route": "Hwy 1",
+  "short": "Rogers Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/bc/pine-pass.png",
+  "region": "British Columbia",
+  "route": "Hwy 97",
+  "short": "Pine Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/bc/yellowhead-pass.png",
+  "region": "British Columbia",
+  "route": "Hwy 16",
+  "short": "Yellowhead Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/bc/duffey-lake-pass.png",
+  "region": "British Columbia",
+  "route": "Hwy 99",
+  "short": "Duffey Lake Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/bc/blueberry-paulson-summit.png",
+  "region": "British Columbia",
+  "route": "Hwy 3",
+  "short": "Blueberry-Paulson Summit",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/bc/eagle-pass.png",
+  "region": "British Columbia",
+  "route": "Hwy 1",
+  "short": "Eagle Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ab/highwood-pass.png",
+  "region": "Alberta",
+  "route": "Hwy 40",
+  "short": "Highwood Pass",
+  "cams": true,
+  "seasonal": true
+ },
+ {
+  "file": "img/og/ab/bow-summit.png",
+  "region": "Alberta",
+  "route": "Hwy 93",
+  "short": "Bow Summit",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ab/sunwapta-pass.png",
+  "region": "Alberta",
+  "route": "Hwy 93",
+  "short": "Sunwapta Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ab/vermilion-pass.png",
+  "region": "Alberta",
+  "route": "Hwy 93",
+  "short": "Vermilion Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ab/kicking-horse-pass.png",
+  "region": "Alberta",
+  "route": "Hwy 1",
+  "short": "Kicking Horse Pass",
+  "cams": true,
+  "seasonal": false
+ },
+ {
+  "file": "img/og/ab/crowsnest-pass.png",
+  "region": "Alberta",
+  "route": "Hwy 3",
+  "short": "Crowsnest Pass",
+  "cams": true,
+  "seasonal": false
+ }
+]

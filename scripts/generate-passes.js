@@ -5,7 +5,8 @@
 // Data source: scripts/passes-data.json, extracted from the app's STATES and
 // PASS_ENDPOINTS structures. Re-extract and re-run when passes change.
 //
-// Usage: node scripts/generate-passes.js
+// Usage: node scripts/generate-passes.js && python3 scripts/gen-og.py
+//   (the second step draws the per-pass link preview images)
 
 const fs = require('fs');
 const path = require('path');
@@ -63,6 +64,9 @@ const LABEL_FIX = {
   'MT/Rogers Pass US 12': 'Rogers Pass MT 200',
 };
 const label = (code, name) => LABEL_FIX[`${code}/${name}`] || name;
+
+// Per-pass link preview images, drawn by scripts/gen-og.py from this list.
+const OG_MANIFEST = [];
 
 // "Snoqualmie Pass I-90" -> "snoqualmie-pass" (route designator stripped)
 function slugify(name) {
@@ -167,7 +171,10 @@ function head(title, desc, canonical, opts = {}) {
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="${SITE}/og-image.png">
+<meta property="og:image" content="${opts.image || `${SITE}/og-image.png`}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="${opts.image || `${SITE}/og-image.png`}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6764229547">
 <link rel="icon" href="/icon.png">
@@ -287,7 +294,9 @@ function passPage(region, pass, siblings) {
     .map(s => `<a class="sib" href="/passes/${region.code.toLowerCase()}/${slugify(s.name)}/">${label(region.code, s.name)}</a>`)
     .join('');
 
-  return head(title, desc, url) + `
+  const ogPath = `img/og/${region.code.toLowerCase()}/${slugify(pass.name)}.png`;
+  OG_MANIFEST.push({ file: ogPath, region: region.name, route: route || '', short: shortName, cams: hasCams, seasonal });
+  return head(title, desc, url, { image: `${SITE}/${ogPath}` }) + `
 <div class="crumb"><a href="/">Pass Checker</a> / <a href="/passes/">Passes</a> / <a href="/passes/${region.code.toLowerCase()}/">${region.name}</a></div>
 <h1>Is ${shortName} open right now?</h1>
 <p class="sub">${name} &middot; ${inState}</p>
@@ -459,6 +468,7 @@ fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
   urls.map(u => `  <url><loc>${u}</loc></url>`).join('\n') +
   `\n</urlset>\n`);
 
+fs.writeFileSync(path.join(__dirname, 'og-passes.json'), JSON.stringify(OG_MANIFEST, null, 1) + '\n');
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 
 // Homepage coverage section: link every pill to its pass page and every
